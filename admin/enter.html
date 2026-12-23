@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ananda Shankar Administration Module</title>
+
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: Verdana, Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .admin-header {
+            background: #000;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .admin-header img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .login-wrapper {
+            min-height: calc(100vh - 92px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            background: #fff;
+            padding: 35px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            border-radius: 0;
+            font-size: 14px;
+            padding: 9px 12px;
+        }
+
+        .form-control:focus {
+            border-color: #555;
+            box-shadow: none;
+        }
+
+        /* Password visibility */
+
+        .password-group .form-control {
+            border-right: 0;
+        }
+
+        .password-toggle {
+            border: 1px solid #ced4da;
+            border-left: 0;
+            border-radius: 0;
+            background: #fff;
+            color: #444;
+            min-width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .password-toggle:hover,
+        .password-toggle:focus {
+            background: #f5f5f5;
+            color: #000;
+            border-color: #ced4da;
+            box-shadow: none;
+        }
+
+        .password-toggle svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .login-button {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .continue-btn {
+            min-width: 100px;
+            padding: 8px 22px;
+            font-size: 13px;
+            border-radius: 3px;
+            background: #000;
+            border: 1px solid #000;
+        }
+
+        .continue-btn:hover {
+            background: #333;
+            border-color: #333;
+        }
+
+        .continue-btn:disabled {
+            background: #555;
+            border-color: #555;
+            cursor: not-allowed;
+        }
+
+        .login-error {
+            display: none;
+            font-size: 12px;
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #e5b8b8;
+            background: #fff1f1;
+            color: #b00020;
+        }
+
+        .rotate-overlay {
+            display: none;
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: portrait) {
+
+            .rotate-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: #111;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 25px;
+            }
+
+            .rotate-icon {
+                font-size: 55px;
+                margin-bottom: 20px;
+                animation: rotatePhone 2s infinite ease-in-out;
+            }
+
+            .rotate-overlay h4 {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .rotate-overlay p {
+                font-size: 13px;
+                color: #ccc;
+            }
+        }
+
+        @keyframes rotatePhone {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: landscape) {
+
+            .admin-header {
+                padding: 8px;
+            }
+
+            .admin-header img {
+                max-height: 48px;
+                width: auto;
+            }
+
+            .login-wrapper {
+                min-height: calc(100vh - 65px);
+                padding: 15px;
+            }
+
+            .login-box {
+                max-width: 390px;
+                padding: 20px 25px;
+            }
+
+            .login-title {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            .login-button {
+                margin-top: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <img src="title_1.gif" alt="Ananda Shankar Administration Module">
+    </header>
+
+    <main class="login-wrapper">
+
+        <div class="login-box">
+
+            <h5 class="login-title">
+                Administration Login
+            </h5>
+
+            <form id="adminLoginForm">
+
+                <!-- Username -->
+
+                <div class="mb-3">
+
+                    <label for="login" class="form-label">
+                        Login
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="login"
+                           name="login"
+                           maxlength="100"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="mb-3">
+
+                    <label for="pwd" class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-group password-group">
+
+                        <input type="password"
+                               class="form-control"
+                               id="pwd"
+                               name="pwd"
+                               maxlength="100"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="btn password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                            <svg id="eyeIcon"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Error message -->
+
+                <div id="loginError"
+                     class="login-error"
+                     role="alert">
+                </div>
+
+                <!-- Submit -->
+
+                <div class="login-button">
+
+                    <button type="submit"
+                            class="btn btn-dark continue-btn">
+
+                        Continue
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- Rotate phone message -->
+
+    <div class="rotate-overlay">
+
+        <div class="rotate-icon">📱</div>
+
+        <h4>Please Rotate Your Phone</h4>
+
+        <p>
+            This administration module is designed
+            for landscape mode.
+        </p>
+
+    </div>
+
+    <script src="lib/bootstrap.min.js"></script>
+
+    <script>
+
+        const API_BASE_URL = "http://192.168.1.5:8000";
+
+        const passwordInput = document.getElementById("pwd");
+        const togglePassword = document.getElementById("togglePassword");
+        const eyeIcon = document.getElementById("eyeIcon");
+
+        // Eye icons
+
+        const eyeOpen = `
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+        `;
+
+        const eyeClosed = `
+            <path d="M3 3l18 18"/>
+            <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
+            <path d="M9.9 5.2A11 11 0 0112 5c6.5 0 10 7 10 7a16 16 0 01-3.1 3.8"/>
+            <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.3 0 2.5-.3 3.5-.8"/>
+        `;
+
+        // Show / Hide password
+
+        togglePassword.addEventListener("click", function () {
+
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+
+            eyeIcon.innerHTML = isHidden ? eyeClosed : eyeOpen;
+
+            this.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            this.setAttribute(
+                "aria-pressed",
+                isHidden ? "true" : "false"
+            );
+
+        });
+
+
+        // Login API
+
+        document.getElementById("adminLoginForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const username = document.getElementById("login").value.trim();
+                const password = passwordInput.value;
+
+                const button = this.querySelector("button[type='submit']");
+                const errorBox = document.getElementById("loginError");
+
+                const originalText = button.innerText;
+
+                errorBox.style.display = "none";
+                errorBox.textContent = "";
+
+                button.disabled = true;
+                button.innerText = "Please wait...";
+
+                try {
+
+                    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            username: username,
+                            password: password
+                        })
+
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.detail || "Invalid username or password"
+                        );
+                    }
+
+                    // Token is mandatory for protected pages
+
+                    if (!data.access_token) {
+                        throw new Error(
+                            "Authentication token was not returned by the server."
+                        );
+                    }
+
+                    // Clear any previous session
+
+                    sessionStorage.removeItem("access_token");
+                    sessionStorage.removeItem("admin_username");
+
+                    // Save new authentication details
+
+                    sessionStorage.setItem(
+                        "access_token",
+                        data.access_token
+                    );
+
+                    sessionStorage.setItem(
+                        "admin_username",
+                        username
+                    );
+
+                    // Navigate to dashboard
+
+                    window.location.replace("/admin/dashboard.html");
+
+                }
+
+                catch (error) {
+
+                    console.error("Login error:", error);
+
+                    errorBox.textContent =
+                        error.message || "Unable to connect to server.";
+
+                    errorBox.style.display = "block";
+
+                }
+
+                finally {
+
+                    button.disabled = false;
+                    button.innerText = originalText;
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

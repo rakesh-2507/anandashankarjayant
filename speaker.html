@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ananda Shankar Jayant Welcomes You</title>
+
+    <meta name="description"
+        content="Scholarship, research, dance conferences and academic contributions of Ananda Shankar Jayant.">
+
+    <meta name="author" content="Ananda Shankar Jayant">
+
+    <link rel="stylesheet" href="lib/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+
+    <style>
+        :root {
+            --accent: #ffab3f;
+            --page-bg: #f3af97;
+            --profile-color: #b30a08;
+            --link-color: #025822;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: #000000;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .speaker-tabs {
+            display: flex;
+            gap: 25px;
+            border-bottom: 2px solid #b30a08;
+            margin: 25px 0;
+        }
+
+        .speaker-tab {
+            border: none;
+            background: transparent;
+            color: #b30a08;
+            font-size: 17px;
+            font-weight: bold;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .speaker-tab.active {
+            background: #b30a08;
+            color: #ffffff;
+        }
+
+        .speaker-tab-content {
+            display: none;
+        }
+
+        .speaker-tab-content.active {
+            display: block;
+        }
+
+        .speaker-list {
+            list-style-type: square;
+            padding-left: 22px;
+            line-height: 2.5;
+            font-size: 14px;
+        }
+
+        .speaker-list li::marker {
+            color: #b30a08;
+        }
+
+        .speaker-list a {
+            color: #025822;
+            text-decoration: none;
+        }
+
+        .speaker-list a:hover {
+            color: #b30a08;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rotate-message">
+        <div class="phone-icon">📱</div>
+        <h2>Please Rotate Your Phone</h2>
+        <p>
+            For the best viewing experience, please turn your phone horizontally.
+        </p>
+    </div>
+
+    <header class="site-header believe2">
+
+        <div class="header-content">
+
+            <a href="index.html" aria-label="Home">
+                <img src="images/logos/logo.png" class="site-logo" alt="Ananda Shankar Jayant">
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <span class="nav-separator">.</span>
+
+                <a href="ibelieve.html">I Believe</a>
+                <span class="nav-separator">.</span>
+
+                <a href="aboutus.html" class="active">About Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="choreography.html">Productions</a>
+                <span class="nav-separator">.</span>
+
+                <a href="training.html">Training</a>
+                <span class="nav-separator">.</span>
+
+                <a href="media.html">Media</a>
+                <span class="nav-separator">.</span>
+
+                <a href="outreach.html">Outreach</a>
+                <span class="nav-separator">.</span>
+
+                <a href="support.html">Support Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="experience.html">Experience Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="contactus.html">Contact</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="scholar-main">
+
+        <div class="scholar-container">
+
+            <h1 class="scholar-title">Speaker</h1>
+
+            <div class="speaker-layout">
+
+                <aside class="scholar-image">
+                    <img src="images/ananda/speaker.png" alt="Ananda Shankar Jayant">
+
+                    <nav class="scholar-menu" aria-label="About Ananda Shankar Jayant">
+
+                        <a href="about.html">Profile</a>
+                        <a href="pedagogy.html">Pedagogy</a>
+                        <a href="athai.html">Athai and I</a>
+                        <a href="choreography.html">Choreography</a>
+                        <a href="awards.html">Awards</a>
+                        <a href="scholar.html">Scholar</a>
+                        <a href="advisory.html">Advisory Role</a>
+                        <a href="speaker.html" class="active">Speaker</a>
+                        <a href="writer.html">Writer</a>
+                        <a href="author.html">Author</a>
+
+                    </nav>
+
+                </aside>
+
+                <article class="scholar-content">
+
+                    <p>
+                        <strong>A</strong>nanda is a sought after motivational and inspirational speaker.
+                    </p>
+                    <p>She lectures to varied audiences ranging from corporate institutions to schools and colleges on a
+                        wide spectrum of subjects, ideas and concepts.
+                    </p>
+                    <p>Invited to speak at TED in November 2009,Ananda received a standing ovation for her talk.</p>
+                    <p>Ananda's TED talk is now ranked as rated as the first of "five of the greatest ted talks by
+                        indians that you need to see", by huffington post in january 2015 as well as one of 12
+                        incredible ted talks on cancer.</p>
+                    <div class="speaker-tabs" role="tablist">
+
+                        <button class="speaker-tab active" type="button" role="tab" aria-selected="true"
+                            onclick="showSpeakerTab('schedule', this)">
+                            Schedule
+                        </button>
+
+                        <button class="speaker-tab" type="button" role="tab" aria-selected="false"
+                            onclick="showSpeakerTab('videos', this)">
+                            Videos
+                        </button>
+
+                    </div>
+
+                    <!-- Schedule Tab -->
+                    <div id="schedule" class="speaker-tab-content active">
+                        <div>
+                            <strong>2026</strong>
+                            <ul class="speaker-list">
+                                <li>Speaker AP Globale for BRICS Meet, Mumbai</li>
+                                <li>Speaker – ISB Leadership Summit , Hyderabad</li>
+                                <li>Speaker Western Ghats Lit Fest, Coimbatore</li>
+                                <li> Dr Nataraja Ramakrishna Memorial Lecture, University of Hyderabad</li>
+                                <li> Speaker – Orange City Lit Fest , Nagpur</li>
+                                <li> Natya Darshan Chennai Convenor</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2024</strong>
+                            <ul class="speaker-list">
+                                <li>Speaker – Lit Tales, Coimbatore</li>
+                                <li>Panel Speaker SNA Goa</li>
+                                <li>Speaker – Chennai Lit Fest</li>
+                                <li>Keynote Speaker Ic3 – New Delhi</li>
+                                <li>Session Chair – International Festival of Indian Dance â€“ SNA New Delhi</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2023</strong>
+                            <ul class="speaker-list">
+                                <li>Keynote Speaker Pragati Sri Chitra Tirunal Institute of Medicine Trivandrum</li>
+                                <li>Speaker – Western Ghats Lit fest</li>
+                                <li>Invited Speaker – Brahmins Global Meet Kerala</li>
+                                <li>Keynote Speaker – ASMITA – Army Wives Welfare Association, New Delhi</li>
+                                <li>Moderator Interview with Smt Smriti Irani – CNN News 18</li>
+                                <li>Bharata Unaca – Hyderabad</li>
+                                <li>Invited Speaker at C20 – G20 International Conference, Chennai 2022</li>
+                                <li>Keynote Speaker – Womenâ€™s Day SBI</li>
+                                <li>Speaker – Cyberabad Police for Cyberabad Security Council</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2022</strong>
+                            <ul class="speaker-list">
+                                <li>Invited Lecture – CCRT</li>
+                                <li>Invited Speaker – Dr MCR Institute for HRD, Hyderabad</li>
+                                <li>Invited Speaker – Cyberabad Security Council</li>
+                                <li>Keynote Speaker – State Bank of India- Hyderabad</li>
+                                <li>Keynote Speaker – Rotary International</li>
+                                <li>Invited Speaker - State Bank of India - Officers Orientation Program</li>
+                            </ul>
+                        </div>'
+                        <div>
+                            <strong>2021</strong>
+                            <ul class="speaker-list">
+                                <li>Invited Speaker Flexi Strong Talks</li>
+                                <li>Invited Speaker Vatavriksha - Alberta- IPR in Dance</li>
+                                <li>Invited Speaker TEDxIIMRanchi</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2020</strong>
+                            <ul class="speaker-list">
+                                <li>Invited Speaker, the Sanjay Gandhi Institute of Medical Sciences, Lucknow</li>
+                                <li>Video Message on Doordarshan National for COVID</li>
+                                <li>Online Interview on Instagram - Humans of Hyderabad</li>
+                                <li>Punarnava - Series of Motivational Talks on Facebook Live</li>
+                                <li>Punarnava - Series of Motivational talks - on NEWSx TV</li>
+                                <li>SPICMACAY Anubhav Online</li>
+                                <li>Invited Speaker - Cisne Events Online</li>
+                                <li>Invited Speaker on National Webinar on challenges and opportunities for artists</li>
+                                <li>SPICMACAY Virasat Online - Invited Speaker</li>
+                                <li>TEDxGateway Webinar - Breaking Barriers- Speaker</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2019</strong>
+                            <ul class="speaker-list">
+                                <li>Illustrated Lecture and Demonstration for 94th Foundation Course at Dr MCR HRD
+                                    Institute
+                                </li>
+                                <li>Motivational Talk by Ananda Shankar Jayant for SBI</li>
+                                <li>Keynote Speaker at Vaahini - for Accenture organised by Avatar</li>
+                                <li>Keynote address at Cultural Colloquium at TATA Institute of Fundamental Research
+                                    Hyderabad</li>
+                                <li>Keynote Speaker UnderGrad Summit Hyderabad</li>
+                                <li>Invited Speaker at National Brain Research Institute New Delhi</li>
+                                <li>Keynote Speaker at Divya Prakriti Parv - IGNCA</li>
+                                <li>Keynote Speaker at Kirori Mal College - Women's Conclave</li>
+                                <li>Invited speaker on panel for Arth a Culture Quest, Delhi</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2018</strong>
+                            <ul class="speaker-list">
+                                <li>Keynote Address – REVA university, Bengaluru</li>
+                                <li>Interview on Jaya Jaya Shankara TV for World Dance Day</li>
+                                <li>Keynote Speaker – Arogya Conclave, Hyderabad</li>
+                                <li>Invited Panellist Write Circle, Hyderabad</li>
+                                <li>Invited Speaker – Extra Mural Lecture – IIT, Chennai</li>
+                                <li>Invited speaker and session chair – Narthanam Conclave, Hyderabad</li>
+                                <li>Illustrated lecture for Civil Service probationers at MCR HRD Institute, Hyderabad
+                                </li>
+                                <li>Panel Chair – Natya Darshan, Chennai</li>
+                                <li>Invited Speaker at Economic Times Women's Forum Mumbai</li>
+                                <li>Invited Speaker Bharat Biotech Hyderabad</li>
+                                <li>Invited Speaker Genpact Hyderabad</li>
+                                <li>Invited Speaker GMR Foundation, Hyderabad</li>
+                                <li>Invited Speaker ARCI, Hyderabad</li>
+                                <li>Invited Speaker National Women's Summit, Hyderabad</li>
+                                <li>Closing Keynote Speaker Wharton India Economic Forum, Mumbai</li>
+                                <li>Invited speaker Makermela of Somaiya Institutions, Mumbai</li>
+                                <li>Invited Speaker, IIM Indore</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2017</strong>
+                            <ul class="speaker-list">
+                                <li>Navarasa & Talk for UNESCO MGIEP Conference Vishakapatnam</li>
+                                <li>Invited Speaker at Niamisheya Shankhnad conference at Naimisha UP</li>
+                                <li>Panel speaker at Road to GES ' INK Talks Hyderabad</li>
+                                <li>Invited speaker at National Academy of Customs and Excise, New Delhi</li>
+                                <li>Idea of Bharat - Lecture for HRD Centre of UGC of University of Hyderabad</li>
+                                <li>Interview for BBC -The Conversation http://www.bbc.co.uk/programmes/p052yb20</li>
+                                <li>Motivational talk at Randstaad Hyderabad</li>
+                                <li>Speaker Shakthi Conclave Sai Seva Sangh, Hyderabad</li>
+                                <li>Panel speaker at Saree Festival, Hyderabad</li>
+                                <li>Speaker at GNO talks of Avishkar MNIT Allahabad</li>
+                                <li>Speaker at Rangayan, Guwahati</li>
+                                <li>Talk and presentation- Simhanandini ' Dance India Asia Pacific- Singapore</li>
+                                <li>Invited Speaker , Income Tax Dept, Hyderabad</li>
+                                <li>Invited Speaker -Leading Change , Embassy Parks, Bangalore</li>
+                                <li>Invited speaker at DiSRUPPT, Kolkata</li>
+                                <li>Invited speaker at RGCON, Delhi</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2016</strong>
+                            <ul class="speaker-list">
+                                <li>Keynote speaker at Teacher's Seminar of Gitanjali Schools</li>
+                                <li>Speaker at Indian Women's Network, Hyderabad</li>
+                                <li>Speaker TEDxOakridge</li>
+                                <li>Power of SHE - INDEBO</li>
+                                <li>Expert Talk Pegasystems</li>
+                                <li>Speaker for R&A Associates</li>
+                                <li>CII Indian Women's Network, Vijayawada</li>
+                                <li>Invited Speaker India Conference at Harvard - Inspire Series Harvard Business
+                                    School,Harvard University
+                                </li>
+                                <li>Illustrated lecture Visual & Cultural Arts University of Wyoming</li>
+                                <li>Illustrated lecture, Columbia University</li>
+                                <li>Performance and Lecture for Indian Embassy, Washington DC</li>
+                                <li>Lecture - Moving into Community for Dance Department Oberlin, Ohio</li>
+                                <li>Illustrated lecture for Department of Religion Oberlin, Ohio</li>
+                                <li>Speaker at CII's Indian Women Network in association with NHRD & SCSC Woman An
+                                    Anchor
+                                    for Life
+                                </li>
+                                <li>Invited Speaker at Deloitte, Hyderabad</li>
+                                <li>Leadership talk at Amazon, India</li>
+                                <li>Invited Speaker at 3rd Kamalini Samuel Memorial Lecture</li>
+                                <li>Speaker at Navadisha International Dance Conference 2016, Birmingham UK - Changing
+                                    Lives,Inspiring</li>
+                                <li>Guest Speaker, Gitamritam 2016 Yuva, Amrita University, Coimbatore</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2015</strong>
+                            <ul class="speaker-list">
+                                <li>Cancer advocacy Lecture at the Kyoengsang National University Hospital, Korea</li>
+                                <li>Invited Guest Speaker at CHIREC Model United Nations</li>
+                                <li>Invited Speaker at Deloitte - Leadership Development Program</li>
+                                <li>Invited Speaker at the Toast Master's Club TCS Hyderabad</li>
+                                <li>Invited Speaker for iasapindia</li>
+                                <li>Lecture : Ramayana - A Pan Asian Cultural narrative - International forum One Asia
+                                    in Dance Korea</li>
+                                <li>Speaker at the International Federation of Theatre Research , Conference, Hyderabad
+                                </li>
+                                <li>Invited Speaker at ICFAI business School, Hyderabad</li>
+                                <li>Speaker at the IFTR conference , Hyderabad</li>
+                                <li>Speaker at SDHS - CORD Conference Athens, Greece</li>
+                                <li>Speaker TEDxGateway Mumbai</li>
+                                <li>Symposium on Present and Future of Classical Dance Education in India, Alliance
+                                    University, Bengaluru</li>
+                                <li>CII GES Seminar New Delhi - Culture the Wonder Glue that binds India - Moderator
+                                </li>
+                                <li>Invited Speaker at Verizon - Fuel Aspiration</li>
+                                <li>Invited Speaker at Times of India Hyderabad office for Women's Day</li>
+                                <li>Invited Speaker TEDx IIT Hyderabad - Beyond the Horizon</li>
+                                <li>Invited Speaker TEDx IITBHU Varanasi - Chaos and Order</li>
+                                <li>Moderator and Speaker at the Hyderabad Literary Fest - January 2015</li>
+                                <li>Invited Panelist for FICCI - FLO Meet - Topic : Guiding Childhood in the in the
+                                    World of SMAC (Social media, Mobile, Analytic and Cloud)</li>
+                                <li>Invited speaker at SOA University , Bhubaneshwar - World Cancer Day</li>
+                                <li>Invited speaker and panelist for Ndtv Cancerthon</li>
+                                <li>Ananda was interviewed and featured by renowned San Francisco pschologist Dr. Linda
+                                    Tucker , on her very popular podcast - Challenge your Thinking</li>
+                                <a href="https://drlindatucker.com/podcast/">http://drlindatucker.com/podcasts/</a>
+                                <p>iTunes Link: <a href="https://podcasts.apple.com/us/podcast/challenge-your-thinking">
+                                        itunes.apple.com/us/podcast/challenge-your-thinking</a></p>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2014</strong>
+                            <ul class="speaker-list">
+                                <li>Balance - SP Capital - IQ Logistics</li>
+                                <li>The Power of Choice - Indus International School , Hyderabad, Leadership Summit</li>
+                                <li>The Last Lecture - The power of the Mind - BITS Pilani, Hyderabad - Aspire seminar
+                                    part of Pearl celebrations</li>
+                                <li>Work Life Balance - Indian Oil Corporation , Hyderabad</li>
+                                <li>Women 2020 - Inspiring Change - Invited Speaker - FICCI, FLO, ASSOCHAM Ladies
+                                    League, Tech Mahindra and Apollo Hospitals</li>
+                                <li>Workshop on Expressions and Emotions - DCH Theatre workshops Dramatic Circle of
+                                    Hyderabad and Alliance Francaise, Hyderabad</li>
+                                <li>Health Talk - Women's March - Goethe Zentrum, Hyderabad, and Women's March</li>
+                                <li>Talk and performance for monster.com India</li>
+                                <li>Invited speaker P.Inc - Women @ work</li>
+                                <li>Invited speaker Goldman Sachs, Bangalore</li>
+                                <li>Invited Speaker Summer School of Indian Philosophy - Manipal University and
+                                    Chinmaya International</li>
+                                <li>Invited speaker -Woman Achievers at the Woman - s World Congress, Hyderabad</li>
+                                <li>Invited speaker - The August Fest, Hyderabad</li>
+                                <li>Invited speaker - IIT, Hyderabad- Extra mural talk</li>
+                                <li>Invited Speaker - NIT Tiruchy - Festember</li>
+                                <li>Women - s International Summit for Entrepreneurship (WISE2014) - Session Chair
+                                </li>
+                                <li>Lecture and panel - Women and Leadership - George Washington University</li>
+                                <li>Panel Discussion : Collaboration in the Creative Process - Embassy of India,
+                                    Washington DC and Dakshina</li>
+                                <li>Lecture demonstration - University of Maryland and Mayuri</li>
+                                <li>Illustrated talk and performance : Thyagaraja Ramayanam - SACHI, Society for Art &
+                                    Cultural Heritage of India & The Department of Religious Studies , Stanford
+                                    University</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2013</strong>
+                            <ul class="speaker-list">
+                                <li> Moderator, Hyderabad Literary Festival</li>
+                                <li> Invited speaker CII AP Convention on Women Leadership</li>
+                                <li> Women's Day Lecture at INFOSYS , Gachibowli</li>
+                                <li> Invited Speaker Qualcomm, Hyderabad</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2012</strong>
+                            <ul class="speaker-list">
+                                <li>Invited Speaker - ABSICON, Hyderabad</li>
+                                <li>Peace - Not so elusive - lecture for conference on Quest for peace through
+                                    contemporary arts ,Osmania University Centre for International Programmes & World
+                                    Buddhist Cultural Trust</li>
+                                <li>Your Timeline - Panel Discussion Women achievers from various backgrounds Facebook,
+                                    India- Hyderabad</li>
+                                <li>Invited Speaker - BITS Pilani, Hyderabad, 2012</li>
+                                <li>Invited Speaker - Discipline in Schools - Association of ICSE & ISC schools AP
+                                    Region</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2011</strong>
+                            <ul class="speaker-list">
+                                <li>Resilience in the Face of Change - Accenture, Hyderabad</li>
+                                <li>Delegate Speaker - 12th APPAN International , Dalhousie</li>
+                                <li>Guest Speaker - ISB Leadership summit, Hyderabad</li>
+                                <li>Lecture - International Knowledge Millenium Conference, Hyderabad</li>
+                                <li>My Leadership Journey -Winspiration 2011 - IBM and Indian Women - s Leadership
+                                    Council, Hyderabad</li>
+                                <li>Mind the Final Frontier - Erudite Conclave- Trivandrum Medical College</li>
+                                <li>My journey - BITS Pilani - Goa Campus</li>
+                                <li>Invited Speaker - Times of India and Apollo Hospitals</li>
+                                <li>Invited Speaker - Basavatarakam Indo American Cancer Hospital</li>
+                                <li>Invited Speaker - Ramakrishna Hospital Institute of Oncology and Research,
+                                    Coimbatore</li>
+                                <li>Key note Address - Dance India 2011 - MILAP Fest, Liverpool, UK</li>
+                                <li>Invited Speaker - SREI Group of Companies, Hyderabad</li>
+                                <li>Invited Speaker - Wells Fargo, Hyderabad</li>
+                                <li>Invited Speaker - TATA Telecom, Hyderabad</li>
+                                <li>Invited Speaker - Oakridge School, Hyderabad</li>
+                                <li>Invited Speaker - HCL Systems- Expressions of the Mind series, New Delhi</li>
+                                <li>Invited Speaker - BITS Pilani- Hyderabad campus 2011</li>
+                                <li>It's a matter of Choice - Invited Speaker -UBF Oration - 2011</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2010</strong>
+                            <ul class="speaker-list">
+                                <li>Following your passion @ Leading Big for Avaya India</li>
+                                <li>Butterfly effect for TISB, Bangalore</li>
+                                <li>Media and Culture- FICCI, Hyderabad</li>
+                                <li>Lecture for Women Managers on Leadership Networking and Personal Branding for Women,
+                                    Centre for Organisational Development, Hyderabad</li>
+                                <li>Dance of leadership - CGI Leadership summit</li>
+                                <li>Mantra of success- Broadridge, Hyderabad</li>
+                                <li>Valuing diverse workforce- Gender inclusion - WIPRO Hyderabad</li>
+                                <li>Aspirational Quotient - In pursuit of success- GE Capital & GE Money, Hyderabad
+                                </li>
+                                <li>Achieverï¿½s Series @ Railway Staff College, Vadodara</li>
+                                <li>Speaker TEDx High Tech City</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>2009</strong>
+                            <ul class="speaker-list">
+                                <li>Lecture on Image Imagery Dance- My journey at Seminar for Visual Culture - Re
+                                    imagining
+                                    the Image - Hyderabad Central University</li>
+                                <li>TED - Speaker</li>
+                                <a href="https://www.ted.com/talks/ananda_shankar_jayant_fighting_cancer_with_dance">June
+                                    2010: Ananda Shankar Jayant fights cancer with dance</a> <br>
+                                <a href="https://www.ted.com/blog/qa_with_ananda/">18 June 2010: Q&A with Ananda Shankar
+                                    Jayant: The power of myth and metaphor</a>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="videos" class="speaker-tab-content">
+
+                        <ul class="speaker-list">
+
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=VPhvNYn01S8" target="_blank" rel="noopener">
+                                    Ananda speaks at Ecomomic Times Women's Forum 2018
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=d0WxzFruqK0" target="_blank" rel="noopener">
+
+                                    Isharehope podcast
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.bbc.co.uk/programmes/p052yb20" target="_blank" rel="noopener">
+                                    BBC World service Radio - The Conversation Radio interview
+                                </a>
+                            </li>
+
+
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=RO1vM1Zr7gk" target="_blank" rel="noopener">
+                                    Ananda speaks at Harvard India Conference February 2016
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=B8cm5YPvo3c" target="_blank" rel="noopener">
+                                    Chase your passion Talk by Ananda
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://drlindatucker.com/podcast/" target="_blank" rel="noopener">
+
+                                    http://drlindatucker.com/podcasts/
+                                </a>
+                                <p>iTunes Link: <a href="https://podcasts.apple.com/us/podcast/challenge-your-thinking"
+                                        target="_blank" rel="noopener">
+
+                                        itunes.apple.com/us/podcast/challenge-your-thinking
+                                    </a></p>
+                            </li>
+
+                            <li>
+                                <a href="https://www.ted.com/talks/ananda_shankar_jayant_fighting_cancer_with_dance?language=en"
+                                    target="_blank" rel="noopener">
+                                    June 2010: Ananda Shankar Jayant fights cancer with dance
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="bottom2"></footer>
+
+    
+    <script>
+        function showSpeakerTab(tabId, button) {
+
+            document.querySelectorAll(".speaker-tab-content").forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+            document.querySelectorAll(".speaker-tab").forEach(tab => {
+                tab.classList.remove("active");
+                tab.setAttribute("aria-selected", "false");
+            });
+
+            document.getElementById(tabId).classList.add("active");
+
+            button.classList.add("active");
+            button.setAttribute("aria-selected", "true");
+        }
+    </script>
+</body>
+
+</html>

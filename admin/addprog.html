@@ -1,0 +1,742 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ananda Shankar Administration Module</title>
+
+    <script src="/admin/auth.js"></script>
+
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f5f7;
+            font-family: Verdana, Arial, sans-serif;
+        }
+
+        .admin-header {
+            background: #000;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-logo {
+            width: 557px;
+            height: 62px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .admin-nav {
+            text-align: right;
+            padding: 15px 30px;
+            font-size: 13px;
+        }
+
+        .admin-nav a {
+            color: #006699;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .admin-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .form-wrapper {
+            width: 80%;
+            max-width: 1050px;
+            margin: 20px auto 45px;
+            background: #fff;
+            border: 1px solid #d6d8dc;
+        }
+
+        .form-heading {
+            background: #003399;
+            color: #fff;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-content {
+            padding: 30px 35px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 13px;
+            border-radius: 2px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #6699cc;
+            box-shadow: 0 0 0 0.15rem rgba(0, 102, 153, 0.12);
+        }
+
+        .submit-btn {
+            background: #003399;
+            color: #fff;
+            border: 1px solid #003399;
+            border-radius: 3px;
+            padding: 8px 25px;
+            font-size: 13px;
+        }
+
+        .submit-btn:hover {
+            background: #002477;
+            color: #fff;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            background: #777;
+            color: #fff;
+            border: 1px solid #777;
+            border-radius: 3px;
+            padding: 8px 20px;
+            font-size: 13px;
+        }
+
+        .cancel-btn:hover {
+            background: #555;
+            color: #fff;
+        }
+
+        #formMessage {
+            display: none;
+            font-size: 13px;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .rotate-overlay {
+            display: none;
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: portrait) {
+            .rotate-overlay {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: #111;
+                color: #fff;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                text-align: center;
+                font-family: Arial, sans-serif;
+            }
+
+            .rotate-icon {
+                font-size: 45px;
+                animation: rotatePhone 2s infinite ease-in-out;
+                margin-bottom: 20px;
+            }
+
+            @keyframes rotatePhone {
+                0%, 20% {
+                    transform: rotate(0deg);
+                }
+
+                50%, 80% {
+                    transform: rotate(90deg);
+                }
+
+                100% {
+                    transform: rotate(0deg);
+                }
+            }
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: landscape) {
+            .admin-header {
+                padding: 8px 18px;
+            }
+
+            .admin-logo {
+                width: auto;
+                height: 45px;
+            }
+
+            .admin-nav {
+                padding: 10px 18px;
+                font-size: 12px;
+            }
+
+            .form-wrapper {
+                width: 90%;
+                margin: 10px auto 25px;
+            }
+
+            .form-content {
+                padding: 18px 20px;
+            }
+
+            .form-heading {
+                padding: 10px 15px;
+            }
+        }
+
+        @media screen and (min-width: 768px) and (max-width: 991.98px) {
+            .form-wrapper {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <img src="title_1.gif"
+             alt="Ananda Shankar Administration Module"
+             class="admin-logo">
+    </header>
+
+    <div class="admin-nav">
+        <a href="dashboard.html">Home</a> |
+        <a href="#" id="logoutBtn">Logout</a>
+    </div>
+
+    <main class="form-wrapper">
+
+        <div class="form-heading" id="formHeading">
+            Add New Programme
+        </div>
+
+        <div class="form-content">
+
+            <div id="formMessage" class="alert" role="alert"></div>
+
+            <form method="post"
+                  name="composeform"
+                  id="composeform"
+                  enctype="multipart/form-data">
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="programme" class="form-label">Programme</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text"
+                               class="form-control"
+                               id="programme"
+                               name="programme"
+                               maxlength="100"
+                               required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="venue" class="form-label">Venue</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text"
+                               class="form-control"
+                               id="venue"
+                               name="venue"
+                               maxlength="100"
+                               required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="telephone" class="form-label">Telephone</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text"
+                               class="form-control"
+                               id="telephone"
+                               name="telephone"
+                               maxlength="100">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="ddate" class="form-label">Select Date</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="date"
+                               class="form-control"
+                               id="ddate"
+                               name="ddate"
+                               style="max-width:250px;">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="dattime" class="form-label">Time</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text"
+                               class="form-control"
+                               id="dattime"
+                               name="dattime"
+                               maxlength="100">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="organiser" class="form-label">Organiser</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text"
+                               class="form-control"
+                               id="organiser"
+                               name="organiser"
+                               maxlength="100">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="poster" class="form-label">Upload Poster</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="file"
+                               class="form-control"
+                               id="poster"
+                               name="poster"
+                               accept=".jpg,.jpeg,.png,.gif">
+
+                        <small class="text-muted" id="posterHelp">
+                            Allowed formats: JPG, JPEG, PNG, GIF
+                        </small>
+
+                        <div id="currentPoster"
+                             class="mt-2 text-muted"
+                             style="font-size:12px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <label for="year" class="form-label">Year</label>
+                    </div>
+                    <div class="col-md-9">
+                        <select class="form-select"
+                                id="year"
+                                name="year"
+                                style="max-width:220px;"
+                                required>
+
+                            <option value="">Select Year</option>
+                            <option value="2001">2001</option>
+                            <option value="2002">2002</option>
+                            <option value="2003">2003</option>
+                            <option value="2004">2004</option>
+                            <option value="2005">2005</option>
+                            <option value="2006">2006</option>
+                            <option value="2007">2007</option>
+                            <option value="2008">2008</option>
+                            <option value="2009">2009</option>
+                            <option value="2010">2010</option>
+                            <option value="2011">2011</option>
+                            <option value="2012">2012</option>
+                            <option value="2013">2013</option>
+                            <option value="2014">2014</option>
+                            <option value="2015">2015</option>
+                            <option value="2016">2016</option>
+                            <option value="2017">2017</option>
+                            <option value="2018">2018</option>
+                            <option value="2019">2019</option>
+                            <option value="2020">2020</option>
+                            <option value="2021">2021</option>
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-end">
+
+                    <a href="view.html"
+                       class="btn cancel-btn me-2"
+                       id="cancelBtn"
+                       style="display:none;">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="btn submit-btn"
+                            id="submitBtn">
+                        Continue
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </main>
+
+    <div class="rotate-overlay">
+        <div class="rotate-icon">📱</div>
+        <h5>Please Rotate Your Phone</h5>
+        <p>Use landscape mode to view the administration panel.</p>
+    </div>
+
+    <script>
+        const API_BASE_URL = "http://192.168.1.5:8000";
+
+        const programmeForm = document.getElementById("composeform");
+        const submitBtn = document.getElementById("submitBtn");
+        const formMessage = document.getElementById("formMessage");
+
+        const params = new URLSearchParams(window.location.search);
+        const programmeId = params.get("sno");
+
+        const isEditMode =
+            programmeId !== null &&
+            programmeId.trim() !== "" &&
+            /^\d+$/.test(programmeId);
+
+        // Authentication
+        function getToken() {
+            const token = sessionStorage.getItem("access_token");
+
+            if (!token) {
+                window.location.replace("/admin/enter.html");
+                return null;
+            }
+
+            return token;
+        }
+
+        // API error handling
+        function getApiError(data) {
+            if (data && Array.isArray(data.detail)) {
+                return data.detail.map(function (item) {
+                    const field = item.loc
+                        ? item.loc[item.loc.length - 1]
+                        : "Field";
+
+                    return field + ": " + item.msg;
+                }).join("\n");
+            }
+
+            if (data && typeof data.detail === "string") {
+                return data.detail;
+            }
+
+            return "Something went wrong. Please try again.";
+        }
+
+        // Common API request
+        async function apiRequest(url, options = {}) {
+            const token = getToken();
+
+            if (!token) {
+                throw new Error("Authentication required.");
+            }
+
+            const response = await fetch(API_BASE_URL + url, {
+                ...options,
+                headers: {
+                    ...(options.headers || {}),
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                sessionStorage.removeItem("access_token");
+                sessionStorage.removeItem("admin_username");
+
+                window.location.replace("/admin/enter.html");
+
+                throw new Error("Session expired. Please log in again.");
+            }
+
+            const data = await response.json().catch(function () {
+                return null;
+            });
+
+            if (!response.ok) {
+                throw new Error(getApiError(data));
+            }
+
+            return data;
+        }
+
+        function showMessage(message, type) {
+            formMessage.className = "alert alert-" + type;
+            formMessage.textContent = message;
+            formMessage.style.display = "block";
+        }
+
+        function hideMessage() {
+            formMessage.style.display = "none";
+        }
+
+        // Convert API date to date-input format without timezone shifting.
+        function toDateInput(value) {
+            if (!value) return "";
+
+            const datePart = String(value).substring(0, 10);
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+                return datePart;
+            }
+
+            const date = new Date(value);
+
+            if (isNaN(date.getTime())) {
+                return "";
+            }
+
+            return [
+                date.getFullYear(),
+                String(date.getMonth() + 1).padStart(2, "0"),
+                String(date.getDate()).padStart(2, "0")
+            ].join("-");
+        }
+
+        // Load existing programme for editing.
+        async function loadProgrammeForEdit() {
+            document.getElementById("formHeading").textContent =
+                "Loading Programme...";
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Loading...";
+
+            try {
+                const item = await apiRequest(
+                    "/programmes/" + encodeURIComponent(programmeId)
+                );
+
+                if (!item || item.sno === undefined) {
+                    throw new Error("Programme record was not returned by the API.");
+                }
+
+                document.getElementById("formHeading").textContent =
+                    "Edit Programme - " + item.sno;
+
+                document.getElementById("programme").value =
+                    item.programme || "";
+
+                document.getElementById("venue").value =
+                    item.venue || "";
+
+                document.getElementById("telephone").value =
+                    item.telephone || "";
+
+                document.getElementById("ddate").value =
+                    toDateInput(item.dtm);
+
+                document.getElementById("dattime").value =
+                    item.dattim || "";
+
+                document.getElementById("organiser").value =
+                    item.organiser || "";
+
+                document.getElementById("year").value =
+                    item.yyear || "";
+
+                document.getElementById("poster").value = "";
+
+                document.getElementById("currentPoster").textContent =
+                    item.poster
+                        ? "Current poster: " + item.poster
+                        : "No poster uploaded.";
+
+                document.getElementById("posterHelp").textContent =
+                    "Leave empty to keep the existing poster.";
+
+                document.getElementById("cancelBtn").style.display =
+                    "inline-block";
+
+                submitBtn.textContent = "Update Programme";
+
+                // IMPORTANT: Enable only after existing data has loaded.
+                submitBtn.disabled = false;
+
+            } catch (error) {
+                console.error("Get Programme Error:", error);
+
+                showMessage(
+                    error.message || "Unable to load programme.",
+                    "danger"
+                );
+
+                document.getElementById("formHeading").textContent =
+                    "Unable to Load Programme";
+
+                submitBtn.textContent = "Unable to Load";
+                submitBtn.disabled = true;
+            }
+        }
+
+        // Add or update programme.
+        programmeForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            hideMessage();
+
+            if (isEditMode && submitBtn.disabled) {
+                return;
+            }
+
+            const token = getToken();
+
+            if (!token) return;
+
+            const programme =
+                document.getElementById("programme").value.trim();
+
+            const venue =
+                document.getElementById("venue").value.trim();
+
+            const telephone =
+                document.getElementById("telephone").value.trim();
+
+            const date =
+                document.getElementById("ddate").value;
+
+            const time =
+                document.getElementById("dattime").value.trim();
+
+            const organiser =
+                document.getElementById("organiser").value.trim();
+
+            const year =
+                document.getElementById("year").value;
+
+            const poster =
+                document.getElementById("poster").files[0];
+
+            if (!programme || !venue || !year) {
+                showMessage(
+                    "Please fill in Programme, Venue and Year.",
+                    "warning"
+                );
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append("programme", programme);
+            formData.append("venue", venue);
+            formData.append("telephone", telephone);
+            formData.append("dattim", time);
+            formData.append("organiser", organiser);
+            formData.append("yyear", year);
+
+            if (date) {
+                formData.append("dtm", date + "T00:00:00");
+            }
+
+            // Do not send an empty poster field during editing.
+            // This allows the backend to retain the current poster,
+            // provided its PUT endpoint supports an omitted poster.
+            if (poster) {
+                formData.append("poster", poster);
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = isEditMode
+                ? "Updating..."
+                : "Submitting...";
+
+            try {
+                const url = isEditMode
+                    ? "/programmes/" + encodeURIComponent(programmeId)
+                    : "/programmes/";
+
+                const method = isEditMode ? "PUT" : "POST";
+
+                await apiRequest(url, {
+                    method: method,
+                    body: formData
+                });
+
+                showMessage(
+                    isEditMode
+                        ? "Programme updated successfully!"
+                        : "Programme created successfully!",
+                    "success"
+                );
+
+                submitBtn.textContent = "Saved Successfully";
+
+                setTimeout(function () {
+                    window.location.href = "view.html";
+                }, 1200);
+
+            } catch (error) {
+                console.error("Save Programme API Error:", error);
+
+                showMessage(
+                    error.message || "Unable to save programme.",
+                    "danger"
+                );
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = isEditMode
+                    ? "Update Programme"
+                    : "Continue";
+            }
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", function (event) {
+            event.preventDefault();
+
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("admin_username");
+
+            window.location.replace("/admin/enter.html");
+        });
+
+        // Initial page setup
+        if (isEditMode) {
+            loadProgrammeForEdit();
+        } else if (params.has("sno")) {
+            document.getElementById("formHeading").textContent =
+                "Invalid Programme ID";
+
+            showMessage(
+                "The programme ID in the URL is invalid.",
+                "danger"
+            );
+
+            submitBtn.disabled = true;
+        } else {
+            document.getElementById("formHeading").textContent =
+                "Add New Programme";
+        }
+    </script>
+
+</body>
+</html>

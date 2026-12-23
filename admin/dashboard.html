@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ananda Shankar Administration Module</title>
+
+    <script src="/admin/auth.js"></script>
+
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #EFEFE4;
+            font-family: Verdana, Arial, sans-serif;
+        }
+
+        .admin-header {
+            background: #000;
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-logo {
+            width: 557px;
+            height: 62px;
+            max-width: 80%;
+            object-fit: contain;
+        }
+
+        .logout-btn {
+            color: #fff;
+            border: 1px solid #777;
+            padding: 7px 18px;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 3px;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .dashboard-wrapper {
+            width: 60%;
+            margin: 45px auto;
+        }
+
+        .section-heading {
+            background: #003399;
+            color: #fff;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .dashboard-content {
+            background: #fff;
+            border: 1px solid #d6d8dc;
+            padding: 25px 35px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-list li {
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-number {
+            color: #006699;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 25px;
+        }
+
+        .feature-details {
+            flex: 1;
+        }
+
+        .feature-title {
+            color: #006699;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-links {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .feature-links a {
+            color: #006699;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .feature-links a:hover {
+            color: #003399;
+            text-decoration: underline;
+        }
+
+        .rotate-overlay {
+            display: none;
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: portrait) {
+
+            .rotate-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: #111;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 25px;
+            }
+
+            .rotate-icon {
+                font-size: 55px;
+                margin-bottom: 20px;
+                animation: rotatePhone 2s infinite ease-in-out;
+            }
+
+            .rotate-overlay h4 {
+                font-size: 20px;
+            }
+
+            .rotate-overlay p {
+                font-size: 13px;
+                color: #ccc;
+            }
+        }
+
+        @keyframes rotatePhone {
+
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: landscape) {
+
+            .admin-header {
+                padding: 8px 18px;
+            }
+
+            .admin-logo {
+                width: auto;
+                height: 45px;
+            }
+
+            .dashboard-wrapper {
+                width: 85%;
+                margin: 20px auto;
+            }
+
+            .dashboard-content {
+                padding: 15px 20px;
+            }
+
+            .feature-list li {
+                padding: 9px 0;
+            }
+        }
+
+        /* Tablet */
+        @media screen and (min-width: 768px) and (max-width: 991px) {
+            .dashboard-wrapper {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <img src="title_1.gif"
+             alt="Ananda Shankar Administration Module"
+             class="admin-logo">
+
+        <a href="#" class="logout-btn" id="logoutBtn">
+            Logout
+        </a>
+
+    </header>
+
+    <main class="dashboard-wrapper">
+
+        <div class="section-heading">
+            Administration Features
+        </div>
+
+        <div class="dashboard-content">
+
+            <ul class="feature-list">
+
+                <!-- 1. Programmes -->
+                <li>
+                    <div class="feature-row">
+                        <div class="feature-number">1.</div>
+
+                        <div class="feature-details">
+                            <div class="feature-title">Programmes</div>
+
+                            <div class="feature-links">
+                                <a href="addprog.html">Add</a>
+                                |
+                                <a href="view.html">Modify / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 2. News -->
+                <li>
+                    <div class="feature-row">
+                        <div class="feature-number">2.</div>
+
+                        <div class="feature-details">
+                            <div class="feature-title">News</div>
+
+                            <div class="feature-links">
+                                <a href="addnews.html">Add</a>
+                                |
+                                <a href="approvenews.html">Modify / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 3. Blog -->
+                <li>
+                    <div class="feature-row">
+                        <div class="feature-number">3.</div>
+
+                        <div class="feature-details">
+                            <div class="feature-title">Blog</div>
+
+                            <div class="feature-links">
+                                <a href="addblog.html">Add</a>
+                                |
+                                <a href="modifyblog.html">Modify / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 4. ePress -->
+                <li>
+                    <div class="feature-row">
+                        <div class="feature-number">4.</div>
+
+                        <div class="feature-details">
+                            <div class="feature-title">ePress</div>
+
+                            <div class="feature-links">
+                                <a href="addpress.html">Add</a>
+                                |
+                                <a href="viewpress.html">Modify / Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 5. Video Resource Center -->
+                <li>
+                    <div class="feature-row">
+                        <div class="feature-number">5.</div>
+
+                        <div class="feature-details">
+                            <div class="feature-title">
+                                Video Resource Center
+                            </div>
+
+                            <div class="feature-links">
+                                <a href="viewemails.html">View / Send</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </main>
+
+    <!-- Rotate Phone Overlay -->
+    <div class="rotate-overlay">
+        <div class="rotate-icon">📱</div>
+
+        <h4>Please Rotate Your Phone</h4>
+
+        <p>
+            This administration module is designed
+            for landscape mode.
+        </p>
+    </div>
+
+    <script>
+        document.getElementById("logoutBtn").addEventListener("click", function (event) {
+            event.preventDefault();
+
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("admin_username");
+
+            window.location.replace("/admin/enter.html");
+        });
+    </script>
+
+</body>
+</html>

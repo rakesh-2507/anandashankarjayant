@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ananda Shankar Jayant Welcomes You</title>
+
+    <meta name="description"
+        content="About Dr Ananda Shankar Jayant, classical dancer, choreographer, scholar and teacher.">
+
+    <meta name="author" content="Ananda Shankar Jayant">
+
+    <link rel="stylesheet" href="lib/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+
+    <style>
+        :root {
+            --accent: #ffab3f;
+            --profile-color: #ca0c0c;
+            --link-color: #075c25;
+            --page-bg: #f3af97;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus,
+        .main-nav a.active {
+            color: var(--accent);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .prod-gallery-img {
+            width: 15%;
+            height: 350px;
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rotate-message">
+        <div class="phone-icon">📱</div>
+        <h2>Please Rotate Your Phone</h2>
+        <p>
+            For the best viewing experience, please turn your phone horizontally.
+        </p>
+    </div>
+
+    <header class="believe2">
+
+        <div class="header-content">
+
+            <a href="index.html" aria-label="Home">
+                <img src="images/logos/logo.png" class="site-logo" alt="Ananda Shankar Jayant">
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <span class="nav-separator">.</span>
+
+                <a href="ibelieve.html">I Believe</a>
+                <span class="nav-separator">.</span>
+
+                <a href="aboutus.html" class="active">About Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="choreography.html">Productions</a>
+                <span class="nav-separator">.</span>
+
+                <a href="training.html">Training</a>
+                <span class="nav-separator">.</span>
+
+                <a href="media.html">Media</a>
+                <span class="nav-separator">.</span>
+
+                <a href="outreach.html">Outreach</a>
+                <span class="nav-separator">.</span>
+
+                <a href="support.html">Support Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="experience.html">Experience Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="contactus.html">Contact</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container-fluid">
+
+        <div class="container production-container">
+
+            <div class="production-header">
+
+                <h1 class="production-gal">Shringara Darpanam</h1>
+
+                <div class="production-gal-nav">
+
+                    <a href="shringara.html">
+                        Shringara Darpanam</a>
+                    <span class="gal-nav-separator">.</span>
+
+                    <a href="shringara_gal.html" class="active">Gallery</a>
+                    <span class="gal-nav-separator">.</span>
+
+                    <a href="shringara_crit.html">Critique</a>
+                    <span class="gal-nav-separator">.</span>
+
+                    <a href="choreography.html">Productions</a>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-5 flex-wrap prod-gallery-container">
+                <img src="/images/shringara/shringara-1.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 1">
+                <img src="/images/shringara/shringara-2.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 2">
+                <img src="/images/shringara/shringara-3.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 3">
+                <img src="/images/shringara/shringara-5.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 5">
+                <img src="/images/shringara/shringara-6.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 1">
+                <img src="/images/shringara/shringara-7.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 2">
+                <img src="/images/shringara/shringara-8.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 3">
+                <img src="/images/shringara/shringara-9.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 4">
+                <img src="/images/shringara/shringara-10.jpg" class="prod-gallery-img" alt=" Shringara Darpanam 5">
+            </div>
+
+        </div>
+
+        <div class="modal fade prod-gallery-modal" id="prod-gallery-modal" tabindex="-1" aria-hidden="true">
+
+            <div class="modal-dialog modal-fullscreen">
+
+                <div class="modal-content">
+
+                    <button type="button" class="btn-close btn-close-white prod-gallery-close" data-bs-dismiss="modal"
+                        aria-label="Close">
+                    </button>
+
+                    <div class="modal-body">
+
+                        <img src="" id="prod-full-image" alt="Gallery Image">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bottom2"></footer>
+
+    <script src="lib/bootstrap.min.js"></script>
+    <script>
+
+        const prodGalleryImages = document.querySelectorAll(".prod-gallery-img");
+
+        const prodFullImage = document.getElementById("prod-full-image");
+
+        const prodGalleryModal = new bootstrap.Modal(
+            document.getElementById("prod-gallery-modal")
+        );
+
+        prodGalleryImages.forEach(image => {
+
+            image.addEventListener("click", function () {
+
+                prodFullImage.src = this.src;
+                prodFullImage.alt = this.alt;
+
+                prodGalleryModal.show();
+
+            });
+
+        });
+
+    </script>
+</body>
+
+</html>

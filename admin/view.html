@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ananda Shankar Administration Module</title>
+
+    <script src="/admin/auth.js"></script>
+
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #f4f5f7;
+            font-family: Verdana, Arial, sans-serif;
+        }
+
+        /* Header */
+        .admin-header {
+            background: #000;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .admin-logo {
+            width: 557px;
+            height: 62px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* Navigation */
+        .admin-nav {
+            text-align: right;
+            padding: 15px 30px;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .admin-nav a {
+            color: #006699;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .admin-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main content */
+        .page-wrapper {
+            width: 94%;
+            max-width: 1250px;
+            margin: 20px auto 45px;
+        }
+
+        .section-heading {
+            background: #003399;
+            color: #fff;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .content-box {
+            background: #fff;
+            border: 1px solid #d6d8dc;
+            padding: 20px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Table - fit all columns inside viewport */
+        .table-responsive {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .table {
+            width: 100%;
+            max-width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-size: 10px;
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table th,
+        .table td {
+            padding: 7px 4px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            white-space: normal;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f1f3f6;
+            color: #333;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .table td {
+            color: #444;
+        }
+
+       
+        .table th:nth-child(1) {
+            width: 12%;
+        }
+
+        .table th:nth-child(2) {
+            width: 12%;
+        }
+
+        .table th:nth-child(3) {
+            width: 9%;
+        }
+
+        .table th:nth-child(4) {
+            width: 8%;
+        }
+
+        .table th:nth-child(5) {
+            width: 7%;
+        }
+
+        .table th:nth-child(6) {
+            width: 12%;
+        }
+
+        .table th:nth-child(7) {
+            width: 6%;
+        }
+
+        .table th:nth-child(8) {
+            width: 13%;
+        }
+
+        .table th:nth-child(9) {
+            width: 17%;
+        }
+
+        .poster-name {
+            max-width: none;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .table td:last-child {
+            text-align: center;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            padding: 4px 6px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .edit-btn {
+            color: #003399;
+        }
+
+        .edit-btn:hover {
+            color: #0056d6;
+        }
+
+        .delete-btn {
+            color: #b52b27;
+        }
+
+        .delete-btn:hover {
+            color: #e00000;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+
+        .search-box {
+            max-width: 300px;
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .record-count {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #listMessage {
+            display: none;
+            font-size: 13px;
+            white-space: pre-line;
+        }
+
+        .rotate-overlay {
+            display: none;
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: portrait) {
+            .rotate-overlay {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: #111;
+                color: #fff;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .rotate-icon {
+                font-size: 45px;
+                animation: rotatePhone 2s infinite ease-in-out;
+                margin-bottom: 20px;
+            }
+
+            @keyframes rotatePhone {
+
+                0%,
+                20% {
+                    transform: rotate(0deg);
+                }
+
+                50%,
+                80% {
+                    transform: rotate(90deg);
+                }
+
+                100% {
+                    transform: rotate(0deg);
+                }
+            }
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: landscape) {
+            .admin-header {
+                padding: 8px 18px;
+            }
+
+            .admin-logo {
+                width: auto;
+                height: 45px;
+            }
+
+            .admin-nav {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+
+            .page-wrapper {
+                width: 98%;
+                margin: 10px auto 20px;
+            }
+
+            .section-heading {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .content-box {
+                padding: 8px;
+            }
+
+            .top-actions {
+                flex-wrap: wrap;
+                margin-bottom: 10px;
+            }
+
+            .record-count {
+                font-size: 10px;
+            }
+
+            .search-box {
+                max-width: 220px;
+                font-size: 11px;
+            }
+
+            .table {
+                font-size: 8px;
+            }
+
+            .table th,
+            .table td {
+                padding: 4px 2px;
+            }
+
+            .table thead th {
+                font-size: 8px;
+            }
+
+            .action-btn {
+                font-size: 14px;
+                padding: 3px;
+            }
+        }
+
+        /* Tablet */
+        @media screen and (min-width: 768px) and (max-width: 991.98px) {
+            .page-wrapper {
+                width: 97%;
+            }
+
+            .content-box {
+                padding: 12px;
+            }
+
+            .table {
+                font-size: 9px;
+            }
+
+            .table th,
+            .table td {
+                padding: 5px 3px;
+            }
+
+            .action-btn {
+                font-size: 8px;
+                padding: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <img src="title_1.gif" alt="Ananda Shankar Administration Module" class="admin-logo">
+    </header>
+
+    <div class="admin-nav">
+        <a href="dashboard.html">Home</a> |
+        <a href="#" id="logoutBtn">Logout</a>
+    </div>
+
+    <main class="page-wrapper">
+
+        <section>
+
+            <div class="section-heading">
+                Programme Management
+            </div>
+
+            <div class="content-box">
+
+                <div id="listMessage" class="alert" role="alert"></div>
+
+                <div class="top-actions">
+
+                    <div class="record-count" id="recordCount">
+                        Loading programmes...
+                    </div>
+
+                    <input type="text" id="searchInput" class="form-control search-box"
+                        placeholder="Search programmes...">
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Programme</th>
+                                <th>Venue</th>
+                                <th>Telephone</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Organiser</th>
+                                <th>Year</th>
+                                <th>Poster</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="programmeTableBody">
+                            <tr>
+                                <td colspan="10" class="empty-message">
+                                    Loading programmes...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="rotate-overlay">
+        <div class="rotate-icon">📱</div>
+        <h5>Please Rotate Your Phone</h5>
+        <p>Use landscape mode to view the administration panel.</p>
+    </div>
+
+    <script>
+        const API_BASE_URL = "http://192.168.1.5:8000";
+
+        const tableBody = document.getElementById("programmeTableBody");
+        const recordCount = document.getElementById("recordCount");
+        const searchInput = document.getElementById("searchInput");
+
+        let programmes = [];
+
+        // Authentication
+        function getToken() {
+            const token = sessionStorage.getItem("access_token");
+
+            if (!token) {
+                window.location.replace("/admin/enter.html");
+                return null;
+            }
+
+            return token;
+        }
+
+        // API error handling
+        function getApiError(data) {
+            if (data && Array.isArray(data.detail)) {
+                return data.detail.map(function (item) {
+                    const field = item.loc
+                        ? item.loc[item.loc.length - 1]
+                        : "Field";
+
+                    return field + ": " + item.msg;
+                }).join("\n");
+            }
+
+            if (data && typeof data.detail === "string") {
+                return data.detail;
+            }
+
+            return "Something went wrong. Please try again.";
+        }
+
+        // Common API request
+        async function apiRequest(url, options = {}) {
+            const token = getToken();
+
+            if (!token) {
+                throw new Error("Authentication required.");
+            }
+
+            const response = await fetch(API_BASE_URL + url, {
+                ...options,
+                headers: {
+                    ...(options.headers || {}),
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                sessionStorage.removeItem("access_token");
+                sessionStorage.removeItem("admin_username");
+
+                window.location.replace("/admin/enter.html");
+
+                throw new Error("Session expired. Please log in again.");
+            }
+
+            const data = await response.json().catch(function () {
+                return null;
+            });
+
+            if (!response.ok) {
+                throw new Error(getApiError(data));
+            }
+
+            return data;
+        }
+
+        // Escape API values before adding them to HTML
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        // Format date
+        function formatDate(value) {
+            if (!value) {
+                return "-";
+            }
+
+            const datePart = String(value).substring(0, 10);
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+                const parts = datePart.split("-");
+                return parts[2] + "/" + parts[1] + "/" + parts[0];
+            }
+
+            const date = new Date(value);
+
+            if (isNaN(date.getTime())) {
+                return escapeHtml(value);
+            }
+
+            return date.toLocaleDateString("en-IN");
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const element = document.getElementById("listMessage");
+
+            element.className = "alert alert-" + type;
+            element.textContent = message;
+            element.style.display = "block";
+        }
+
+        // Hide message
+        function hideMessage() {
+            document.getElementById("listMessage").style.display = "none";
+        }
+
+        // Load all programmes
+        async function loadProgrammes() {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="empty-message">
+                        Loading programmes...
+                    </td>
+                </tr>
+            `;
+
+            recordCount.textContent = "Loading programmes...";
+
+            try {
+                programmes = await apiRequest("/programmes/");
+
+                if (!Array.isArray(programmes)) {
+                    throw new Error("Unexpected programme list response.");
+                }
+
+                displayProgrammes(programmes);
+
+            } catch (error) {
+                console.error("Get Programmes Error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="empty-message">
+                            ${escapeHtml(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+                recordCount.textContent = "Unable to load programmes";
+            }
+        }
+
+        // Display programme records
+        function displayProgrammes(data) {
+            recordCount.textContent =
+                "Showing " + data.length +
+                " of " + programmes.length + " programmes";
+
+            if (data.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="empty-message">
+                            No programmes found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = data.map(function (item) {
+                return `
+                    <tr>
+                        <td>${escapeHtml(item.programme || "-")}</td>
+
+                        <td>${escapeHtml(item.venue || "-")}</td>
+
+                        <td>${escapeHtml(item.telephone || "-")}</td>
+
+                        <td>${formatDate(item.dtm)}</td>
+
+                        <td>${escapeHtml(item.dattim || "-")}</td>
+
+                        <td>${escapeHtml(item.organiser || "-")}</td>
+
+                        <td>${escapeHtml(item.yyear || "-")}</td>
+
+                        <td class="poster-name">
+                            ${escapeHtml(item.poster || "-")}
+                        </td>
+
+                        <td style="white-space: nowrap; text-align: center;">
+
+                            <button type="button"
+                                    class="btn action-btn edit-btn"
+                                    data-action="edit"
+                                    data-id="${escapeHtml(item.sno)}"
+                                    title="Edit Programme"
+                                    aria-label="Edit Programme">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                        
+                            <button type="button"
+                                    class="btn action-btn delete-btn"
+                                    data-action="delete"
+                                    data-id="${escapeHtml(item.sno)}"
+                                    title="Delete Programme"
+                                    aria-label="Delete Programme">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Edit: open shared Add/Edit form
+        function editProgramme(sno) {
+            window.location.href =
+                "addprog.html?sno=" + encodeURIComponent(sno);
+        }
+
+        // Delete programme
+        async function deleteProgramme(sno, button) {
+            const confirmed = confirm(
+                "Are you sure you want to delete Programme ID " + sno + "?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            hideMessage();
+
+            if (button) {
+                button.disabled = true;
+                button.textContent = "Deleting...";
+            }
+
+            try {
+                await apiRequest(
+                    "/programmes/" + encodeURIComponent(sno),
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                showMessage(
+                    "Programme deleted successfully.",
+                    "success"
+                );
+
+                // Refresh list after deletion.
+                await loadProgrammes();
+
+            } catch (error) {
+                console.error("Delete Programme Error:", error);
+
+                showMessage(
+                    error.message || "Unable to delete programme.",
+                    "danger"
+                );
+
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = "Delete";
+                }
+            }
+        }
+
+        // Handle Edit and Delete button clicks
+        tableBody.addEventListener("click", function (event) {
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) {
+                return;
+            }
+
+            const action = button.dataset.action;
+            const sno = button.dataset.id;
+
+            if (!sno) {
+                return;
+            }
+
+            if (action === "edit") {
+                editProgramme(sno);
+            }
+
+            if (action === "delete") {
+                deleteProgramme(sno, button);
+            }
+        });
+
+        // Search programmes
+        searchInput.addEventListener("input", function () {
+            const searchValue = this.value.toLowerCase().trim();
+
+            const filtered = programmes.filter(function (item) {
+                return [
+                    item.sno,
+                    item.programme,
+                    item.venue,
+                    item.telephone,
+                    item.dtm,
+                    item.dattim,
+                    item.organiser,
+                    item.yyear,
+                    item.poster
+                ].some(function (value) {
+                    return String(value ?? "")
+                        .toLowerCase()
+                        .includes(searchValue);
+                });
+            });
+
+            displayProgrammes(filtered);
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", function (event) {
+            event.preventDefault();
+
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("admin_username");
+
+            window.location.replace("/admin/enter.html");
+        });
+
+        // Initial load
+        loadProgrammes();
+
+    </script>
+
+</body>
+
+</html>
