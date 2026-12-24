@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ananda Shankar Jayant Welcomes You</title>
+
+    <meta name="description"
+        content="About Dr Ananda Shankar Jayant, classical dancer, choreographer, scholar and teacher.">
+
+    <meta name="author" content="Ananda Shankar Jayant">
+
+    <link rel="stylesheet" href="lib/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+
+    <style>
+        :root {
+            --accent: #ca0c0c;
+            --profile-color: #ffab3f;
+            --link-color: #039e39;
+            --page-bg: #f3af97;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus,
+        .main-nav a.active {
+            color: var(--profile-color);
+        }
+
+        .production-main {
+            background-image: none;
+            min-height: 520px;
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+        .production-container {
+            max-width: 1250px;
+        }
+
+        .production-header {
+            margin-bottom: 20px;
+        }
+
+        .production {
+            color: #fff;
+        }
+
+        /* Main programme layout */
+
+        .tour-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(180px, 0.8fr);
+            gap: 45px;
+        }
+
+        .programme-section {
+            min-width: 0;
+        }
+
+        .programme-list {
+            margin-top: 15px;
+        }
+
+        .programme-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #d9947e;
+        }
+
+        .programme-details {
+            flex: 1 1 60%;
+            min-width: 0;
+        }
+
+        .programme-poster {
+            flex: 0 1 40%;
+            text-align: center;
+        }
+
+        .programme-poster img {
+            width: 100%;
+            max-width: 230px;
+            height: auto;
+            display: inline-block;
+            object-fit: contain;
+        }
+
+        .programme-details table {
+            width: 100%;
+        }
+
+        .programme-details td {
+            padding: 5px 3px;
+            vertical-align: top;
+            font-size: 13px;
+            color: #000;
+        }
+
+        .programme-details td:first-child {
+            width: 105px;
+        }
+
+        .programme-details td b {
+            white-space: nowrap;
+        }
+
+        /* Upcoming label */
+
+        .upcoming-tag {
+            display: inline-block;
+            background: #8b1e1e;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 12px;
+            margin-top: 10px;
+            margin-bottom: 12px;
+            border-radius: 3px;
+            letter-spacing: 1px;
+        }
+
+        /* Year navigation */
+
+        .year-navigation {
+            padding-top: 25px;
+            text-align: center;
+        }
+
+        .year-navigation h4 {
+            color: #000;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .year-navigation ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .year-navigation li {
+            margin-bottom: 10px;
+        }
+
+        .litxt3 a {
+            display: inline-block;
+            color: #000;
+            text-decoration: none;
+            padding: 5px 12px;
+            transition: all 0.2s ease;
+        }
+
+        .litxt3 a.active-year,
+        .litxt3 a:hover {
+            background: #8b1e1e;
+            color: #fff !important;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* Messages */
+
+        .programme-message {
+            color: #000;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .programme-loading {
+            text-align: center;
+        }
+
+        .view-poster-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 18px;
+            background: #8b1e1e;
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .view-poster-btn:hover {
+            background: #650f0f;
+            color: #fff;
+        }
+
+        @media screen and (max-width: 767px) {
+
+            .tour-layout {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .year-navigation {
+                text-align: left;
+                padding-top: 10px;
+            }
+
+            .year-navigation ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .year-navigation li {
+                margin: 0;
+            }
+
+            .programme-row {
+                gap: 12px;
+            }
+
+            .programme-details td {
+                font-size: 12px;
+            }
+
+            .programme-details td:first-child {
+                width: 90px;
+            }
+
+            .programme-poster img {
+                max-width: 160px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+
+            .programme-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .programme-details,
+            .programme-poster {
+                width: 100%;
+            }
+
+            .programme-poster {
+                text-align: left;
+            }
+
+            .programme-poster img {
+                max-width: 230px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Rotate message -->
+
+    <div class="rotate-message">
+        <div class="phone-icon">📱</div>
+        <h2>Please Rotate Your Phone</h2>
+        <p>
+            For the best viewing experience, please turn your phone horizontally.
+        </p>
+    </div>
+
+    <!-- Header -->
+
+    <header class="believe2">
+
+        <div class="header-content">
+
+            <a href="index.html" aria-label="Home">
+                <img src="images/logos/logo.png" class="site-logo" alt="Ananda Shankar Jayant">
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <span class="nav-separator">.</span>
+
+                <a href="ibelieve.html">I Believe</a>
+                <span class="nav-separator">.</span>
+
+                <a href="aboutus.html">About Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="choreography.html">Productions</a>
+                <span class="nav-separator">.</span>
+
+                <a href="training.html">Training</a>
+                <span class="nav-separator">.</span>
+
+                <a href="media.html">Media</a>
+                <span class="nav-separator">.</span>
+
+                <a href="outreach.html">Outreach</a>
+                <span class="nav-separator">.</span>
+
+                <a href="support.html">Support Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="experience.html">Experience Us</a>
+                <span class="nav-separator">.</span>
+
+                <a href="contactus.html">Contact</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- Main content -->
+
+    <main class="container-fluid production-main">
+
+        <div class="container production-container">
+
+            <div class="production-header">
+                <h1 class="production">On Tour</h1>
+            </div>
+
+            <div class="tour-layout">
+
+                <!-- LEFT: PROGRAMMES -->
+
+                <section class="programme-section">
+
+                    <div id="upcomingLabel">
+                        <span class="upcoming-tag">
+                            Upcoming Programmes
+                        </span>
+                    </div>
+
+                    <div id="programmeList" class="programme-list">
+
+                        <div class="programme-message programme-loading">
+                            Loading programmes...
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- RIGHT: YEAR NAVIGATION -->
+
+                <aside class="year-navigation">
+
+                    <h4>Previous Programmes</h4>
+
+                    <ul id="yearList">
+
+                        <li class="programme-message">
+                            Loading years...
+                        </li>
+
+                    </ul>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="bottom2"></footer>
+
+    <script src="lib/bootstrap.min.js"></script>
+
+    <script>
+
+        // API configuration
+        // Replace with your actual HTTPS API URL.
+
+        const API_BASE_URL = "http://192.168.1.106:8000";
+
+        const PROGRAMME_API = "/programmes/";
+
+        const POSTER_BASE_URL = "/admin/images/";
+
+        const programmeList =
+            document.getElementById("programmeList");
+
+        const yearList =
+            document.getElementById("yearList");
+
+        const upcomingLabel =
+            document.getElementById("upcomingLabel");
+
+        let programmes = [];
+
+        // Get selected year from URL
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const selectedYear = urlParams.get("yr") || "";
+
+        // Escape HTML
+
+        function escapeHtml(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
+            });
+
+        }
+
+        // Format date
+
+        function formatDate(value) {
+
+            if (!value) {
+                return "-";
+            }
+
+            const datePart = String(value).substring(0, 10);
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+
+                const parts = datePart.split("-");
+
+                return parts[2] + "/" +
+                    parts[1] + "/" +
+                    parts[0];
+
+            }
+
+            const date = new Date(value);
+
+            if (isNaN(date.getTime())) {
+                return escapeHtml(value);
+            }
+
+            return date.toLocaleDateString("en-IN");
+
+        }
+
+        // Convert date to timestamp
+
+        function getProgrammeDate(value) {
+
+            if (!value) {
+                return null;
+            }
+
+            const date = new Date(value);
+
+            return isNaN(date.getTime()) ? null : date;
+
+        }
+
+        // Build poster URL
+
+        function getPosterUrl(poster) {
+
+            if (!poster || !String(poster).trim()) {
+                return "";
+            }
+
+            const filename = String(poster).trim();
+
+            // Support absolute URLs if API provides them.
+
+            if (/^https?:\/\//i.test(filename)) {
+                return filename;
+            }
+
+            return POSTER_BASE_URL +
+                encodeURIComponent(filename);
+
+        }
+
+        // Load programmes from API
+
+        async function loadProgrammes() {
+
+            try {
+
+                programmeList.innerHTML = `
+                    <div class="programme-message programme-loading">
+                        Loading programmes...
+                    </div>
+                `;
+
+                const response = await fetch(
+                    API_BASE_URL + PROGRAMME_API
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load programmes.");
+                }
+
+                programmes = await response.json();
+
+                if (!Array.isArray(programmes)) {
+                    throw new Error("Invalid programme response.");
+                }
+
+                displayProgrammes();
+
+                displayYears();
+
+            } catch (error) {
+
+                console.error("Programme API Error:", error);
+
+                programmeList.innerHTML = `
+                    <div class="programme-message">
+                        ${escapeHtml(error.message)}
+                    </div>
+                `;
+
+                yearList.innerHTML = "";
+
+            }
+
+        }
+
+        // Display programmes
+
+        function displayProgrammes() {
+
+            let filteredProgrammes = [];
+
+            if (selectedYear) {
+
+                // Selected year programmes
+
+                filteredProgrammes = programmes.filter(function (item) {
+
+                    return String(item.yyear ?? "") === selectedYear;
+
+                });
+
+                upcomingLabel.style.display = "none";
+
+            } else {
+
+                // Upcoming programmes
+
+                const today = new Date();
+
+                today.setHours(0, 0, 0, 0);
+
+                filteredProgrammes = programmes.filter(function (item) {
+
+                    const programmeDate = getProgrammeDate(item.dtm);
+
+                    return programmeDate &&
+                        programmeDate >= today;
+
+                });
+
+                upcomingLabel.style.display = "block";
+
+            }
+
+            // Sort latest date first
+
+            filteredProgrammes.sort(function (a, b) {
+
+                return new Date(b.dtm) - new Date(a.dtm);
+
+            });
+
+            if (filteredProgrammes.length === 0) {
+
+                programmeList.innerHTML = `
+                    <div class="programme-message">
+                        No programmes found.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            programmeList.innerHTML = filteredProgrammes.map(function (item) {
+
+                const posterUrl = getPosterUrl(item.poster);
+
+                return `
+
+                    <div class="programme-row">
+
+                        <!-- Programme details -->
+
+                        <div class="programme-details">
+
+                            <table cellpadding="2" cellspacing="0">
+
+                                <tr>
+                                    <td>
+                                        <b>Programme :</b>
+                                    </td>
+
+                                    <td>
+                                        ${escapeHtml(item.programme || "-")}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <b>Date :</b>
+                                    </td>
+
+                                    <td>
+                                        ${formatDate(item.dtm)}
+                                        ${item.dattim
+                        ? " - " + escapeHtml(item.dattim)
+                        : ""}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <b>Organizer :</b>
+                                    </td>
+
+                                    <td>
+                                        ${escapeHtml(item.organiser || "-")}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <b>Venue :</b>
+                                    </td>
+
+                                    <td>
+                                        ${escapeHtml(item.venue || "-")}
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- Programme poster -->
+
+                        <div class="programme-poster">
+                        
+                            ${posterUrl ? `
+                        
+                                <img
+                                    src="${escapeHtml(posterUrl)}"
+                                    alt="${escapeHtml(item.programme || "Programme Poster")}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'">
+                        
+                                <a
+                                    href="${escapeHtml(posterUrl)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="view-poster-btn">
+                        
+                                    View Poster
+                        
+                                </a>
+                            
+                            ` : ""}
+                            
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        }
+
+        // Display year navigation
+
+        function displayYears() {
+
+            const years = [...new Set(
+
+                programmes
+                    .map(function (item) {
+                        return String(item.yyear ?? "");
+                    })
+                    .filter(Boolean)
+
+            )];
+
+            years.sort(function (a, b) {
+
+                return b.localeCompare(a, undefined, {
+                    numeric: true
+                });
+
+            });
+
+            if (years.length === 0) {
+
+                yearList.innerHTML = `
+                    <li>No previous programmes.</li>
+                `;
+
+                return;
+
+            }
+
+            yearList.innerHTML = years.map(function (year) {
+
+                const activeClass =
+                    selectedYear === year ? "active-year" : "";
+
+                return `
+
+                    <li>
+
+                        <span class="litxt3">
+
+                            <a
+                                href="tour.html?yr=${encodeURIComponent(year)}"
+                                class="${activeClass}">
+
+                                ${escapeHtml(year)}
+
+                            </a>
+
+                        </span>
+
+                    </li>
+
+                `;
+
+            }).join("");
+
+        }
+
+        // Initial load
+
+        loadProgrammes();
+
+    </script>
+
+</body>
+
+</html>
