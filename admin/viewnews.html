@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>News Management - Ananda Shankar Administration Module</title>
+
+    <script src="/admin/auth.js"></script>
+
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #f4f5f7;
+            font-family: Verdana, Arial, sans-serif;
+        }
+
+        /* Header */
+        .admin-header {
+            background: #000;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .admin-logo {
+            width: 557px;
+            height: 62px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* Navigation */
+        .admin-nav {
+            text-align: right;
+            padding: 15px 30px;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .admin-nav a {
+            color: #006699;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .admin-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main content */
+        .page-wrapper {
+            width: 94%;
+            max-width: 1250px;
+            margin: 20px auto 45px;
+        }
+
+        .section-heading {
+            background: #003399;
+            color: #fff;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .content-box {
+            background: #fff;
+            border: 1px solid #d6d8dc;
+            padding: 20px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Table */
+        .table-responsive {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .table {
+            width: 100%;
+            max-width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-size: 10px;
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table th,
+        .table td {
+            padding: 9px 7px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            white-space: normal;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f1f3f6;
+            color: #333;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .table td {
+            color: #444;
+        }
+
+        .table th:nth-child(1) {
+            width: 10%;
+        }
+
+        .table th:nth-child(2) {
+            width: 70%;
+        }
+
+        .table th:nth-child(3) {
+            width: 10%;
+        }
+
+        .table th:nth-child(4) {
+            width: 10%;
+        }
+
+        .table td:first-child {
+            text-align: center;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            padding: 4px 6px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .edit-btn {
+            color: #003399;
+        }
+
+        .edit-btn:hover {
+            color: #0056d6;
+        }
+
+        .delete-btn {
+            color: #b52b27;
+        }
+
+        .delete-btn:hover {
+            color: #e00000;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Top actions */
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+
+        .search-box {
+            max-width: 300px;
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .record-count {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .add-btn {
+            background: #003399;
+            color: #fff;
+            border: 1px solid #003399;
+            border-radius: 3px;
+            padding: 7px 15px;
+            font-size: 12px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: #002477;
+            color: #fff;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #listMessage {
+            display: none;
+            font-size: 13px;
+            white-space: pre-line;
+        }
+
+        /* Mobile rotation */
+        .rotate-overlay {
+            display: none;
+        }
+
+        @media screen and (max-width: 767.98px) and (orientation: portrait) {
+
+            .rotate-overlay {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: #111;
+                color: #fff;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .rotate-icon {
+                font-size: 45px;
+                animation: rotatePhone 2s infinite ease-in-out;
+                margin-bottom: 20px;
+            }
+
+            @keyframes rotatePhone {
+
+                0%,
+                20% {
+                    transform: rotate(0deg);
+                }
+
+                50%,
+                80% {
+                    transform: rotate(90deg);
+                }
+
+                100% {
+                    transform: rotate(0deg);
+                }
+            }
+        }
+
+        /* Mobile landscape */
+        @media screen and (max-width: 767.98px) and (orientation: landscape) {
+
+            .admin-header {
+                padding: 8px 18px;
+            }
+
+            .admin-logo {
+                width: auto;
+                height: 45px;
+            }
+
+            .admin-nav {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+
+            .page-wrapper {
+                width: 98%;
+                margin: 10px auto 20px;
+            }
+
+            .section-heading {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .content-box {
+                padding: 8px;
+            }
+
+            .top-actions {
+                flex-wrap: wrap;
+                margin-bottom: 10px;
+            }
+
+            .record-count {
+                font-size: 10px;
+            }
+
+            .search-box {
+                max-width: 180px;
+                font-size: 11px;
+            }
+
+            .add-btn {
+                font-size: 10px;
+                padding: 5px 9px;
+            }
+
+            .table {
+                font-size: 8px;
+            }
+
+            .table th,
+            .table td {
+                padding: 5px 3px;
+            }
+
+            .table thead th {
+                font-size: 8px;
+            }
+
+            .action-btn {
+                font-size: 14px;
+                padding: 3px;
+            }
+        }
+
+        /* Tablet */
+        @media screen and (min-width: 768px) and (max-width: 991.98px) {
+
+            .page-wrapper {
+                width: 97%;
+            }
+
+            .content-box {
+                padding: 12px;
+            }
+
+            .table {
+                font-size: 9px;
+            }
+
+            .table th,
+            .table td {
+                padding: 6px 4px;
+            }
+
+            .action-btn {
+                font-size: 14px;
+                padding: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="admin-header">
+
+        <img src="title_1.gif" alt="Ananda Shankar Administration Module" class="admin-logo">
+
+    </header>
+
+    <!-- Navigation -->
+    <div class="admin-nav">
+
+        <a href="dashboard.html">Home</a> |
+
+        <a href="#" id="logoutBtn">Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <main class="page-wrapper">
+
+        <section>
+
+            <div class="section-heading">
+                News Management
+            </div>
+
+            <div class="content-box">
+
+                <div id="listMessage" class="alert" role="alert"></div>
+
+                <div class="top-actions">
+
+                    <div class="record-count" id="recordCount">
+                        Loading news...
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+
+                        <input type="text" id="searchInput" class="form-control search-box"
+                            placeholder="Search news...">
+
+                    </div>
+
+                </div>
+
+                <!-- News Table -->
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Headline</th>
+                                <th>Edit</th>
+                                <th>Delete</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="newsTableBody">
+
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    Loading news...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Mobile Rotation Message -->
+    <div class="rotate-overlay">
+
+        <div class="rotate-icon">📱</div>
+
+        <h5>Please Rotate Your Phone</h5>
+
+        <p>Use landscape mode to view the administration panel.</p>
+
+    </div>
+
+    <script>
+
+        const API_BASE_URL = "http://192.168.1.106:8000";
+
+        const tableBody = document.getElementById("newsTableBody");
+
+        const recordCount = document.getElementById("recordCount");
+
+        const searchInput = document.getElementById("searchInput");
+
+        let newsList = [];
+
+        // Authentication
+        function getToken() {
+
+            const token = sessionStorage.getItem("access_token");
+
+            if (!token) {
+
+                window.location.replace("/admin/enter.html");
+
+                return null;
+            }
+
+            return token;
+        }
+
+        // API error handling
+        function getApiError(data) {
+
+            if (data && Array.isArray(data.detail)) {
+
+                return data.detail.map(function (item) {
+
+                    const field = item.loc
+                        ? item.loc[item.loc.length - 1]
+                        : "Field";
+
+                    return field + ": " + item.msg;
+
+                }).join("\n");
+            }
+
+            if (data && typeof data.detail === "string") {
+
+                return data.detail;
+            }
+
+            return "Something went wrong. Please try again.";
+        }
+
+        // Common API request
+        async function apiRequest(url, options = {}) {
+
+            const token = getToken();
+
+            if (!token) {
+
+                throw new Error("Authentication required.");
+            }
+
+            const response = await fetch(API_BASE_URL + url, {
+
+                ...options,
+
+                headers: {
+
+                    ...(options.headers || {}),
+
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            if (response.status === 401 || response.status === 403) {
+
+                sessionStorage.removeItem("access_token");
+
+                sessionStorage.removeItem("admin_username");
+
+                window.location.replace("/admin/enter.html");
+
+                throw new Error("Session expired. Please log in again.");
+            }
+
+            const data = await response.json().catch(function () {
+                return null;
+            });
+
+            if (!response.ok) {
+
+                throw new Error(getApiError(data));
+            }
+
+            return data;
+        }
+
+        // Escape API values before adding them to HTML
+        function escapeHtml(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        // Show message
+        function showMessage(message, type) {
+
+            const element = document.getElementById("listMessage");
+
+            element.className = "alert alert-" + type;
+
+            element.textContent = message;
+
+            element.style.display = "block";
+        }
+
+        // Hide message
+        function hideMessage() {
+
+            document.getElementById("listMessage").style.display = "none";
+        }
+
+        // Load all news
+        async function loadNews() {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-message">
+                        Loading news...
+                    </td>
+                </tr>
+            `;
+
+            recordCount.textContent = "Loading news...";
+
+            try {
+
+                newsList = await apiRequest("/news/");
+
+                if (!Array.isArray(newsList)) {
+
+                    throw new Error("Unexpected news list response.");
+                }
+
+                displayNews(newsList);
+
+            } catch (error) {
+
+                console.error("Get News Error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            ${escapeHtml(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+                recordCount.textContent = "Unable to load news";
+            }
+        }
+
+        // Display news records
+        function displayNews(data) {
+
+            recordCount.textContent =
+                "Showing " + data.length +
+                " of " + newsList.length + " news records";
+
+            if (data.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            No News!
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            tableBody.innerHTML = data.map(function (item) {
+
+                return `
+                    <tr>
+
+                        <td>
+                            ${escapeHtml(item.id)}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(item.title || "-")}
+                        </td>
+
+                        <td style="text-align:center;">
+
+                            <button type="button"
+                                class="btn action-btn edit-btn"
+                                data-action="edit"
+                                data-id="${escapeHtml(item.id)}"
+                                title="Edit News"
+                                aria-label="Edit News">
+
+                                <i class="fa fa-pencil"></i>
+
+                            </button>
+
+                        </td>
+
+                        <td style="text-align:center;">
+
+                            <button type="button"
+                                class="btn action-btn delete-btn"
+                                data-action="delete"
+                                data-id="${escapeHtml(item.id)}"
+                                title="Delete News"
+                                aria-label="Delete News">
+
+                                <i class="fa fa-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+                `;
+
+            }).join("");
+        }
+
+        // Edit news
+        function editNews(newsId) {
+
+            window.location.href =
+                "appnews.html?id=" + encodeURIComponent(newsId);
+        }
+
+        // Delete news
+        async function deleteNews(newsId, button) {
+
+            const item = newsList.find(function (news) {
+                return String(news.id) === String(newsId);
+            });
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this news?\n\n" +
+                (item ? item.title : "News ID: " + newsId)
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            hideMessage();
+
+            if (button) {
+
+                button.disabled = true;
+            }
+
+            try {
+
+                await apiRequest(
+                    "/news/" + encodeURIComponent(newsId),
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                showMessage(
+                    "News deleted successfully!",
+                    "success"
+                );
+
+                await loadNews();
+
+            } catch (error) {
+
+                console.error("Delete News Error:", error);
+
+                showMessage(
+                    error.message || "Unable to delete news.",
+                    "danger"
+                );
+
+                if (button) {
+
+                    button.disabled = false;
+                }
+            }
+        }
+
+        // Handle Edit and Delete button clicks
+        tableBody.addEventListener("click", function (event) {
+
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) {
+                return;
+            }
+
+            const action = button.dataset.action;
+
+            const newsId = button.dataset.id;
+
+            if (!newsId) {
+                return;
+            }
+
+            if (action === "edit") {
+
+                editNews(newsId);
+            }
+
+            if (action === "delete") {
+
+                deleteNews(newsId, button);
+            }
+        });
+
+        // Search news
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase().trim();
+
+            const filtered = newsList.filter(function (item) {
+
+                return [
+
+                    item.id,
+                    item.title,
+                    item.desc
+
+                ].some(function (value) {
+
+                    return String(value ?? "")
+                        .toLowerCase()
+                        .includes(searchValue);
+                });
+            });
+
+            displayNews(filtered);
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            sessionStorage.removeItem("access_token");
+
+            sessionStorage.removeItem("admin_username");
+
+            window.location.replace("/admin/enter.html");
+        });
+
+        // Initial load
+        if (getToken()) {
+
+            loadNews();
+        }
+
+    </script>
+
+</body>
+
+</html>

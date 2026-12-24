@@ -1,0 +1,375 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ananda Shankar Administration Module - Add ePress</title>
+
+    <script src="/admin/auth.js"></script>
+
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f5f7;
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+        }
+
+        .admin-header {
+            width: 100%;
+            background: #000;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .admin-header img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .top-links {
+            text-align: right;
+            margin: 15px 20px 30px;
+            font-size: 13px;
+        }
+
+        .top-links a {
+            color: #003399;
+            text-decoration: none;
+        }
+
+        .top-links a:hover { text-decoration: underline; }
+
+        .page-container {
+            width: 80%;
+            margin: 0 auto 40px;
+        }
+
+        .section-heading {
+            display: inline-block;
+            min-width: 190px;
+            padding: 7px 10px;
+            background: #003399;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-container {
+            background: #EFEFE4;
+            border: 1px solid #d6d8dc;
+            padding: 25px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #222;
+        }
+
+        .form-control {
+            font-size: 13px;
+        }
+
+        textarea.form-control {
+            min-height: 250px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: #003399;
+            color: #fff;
+            border: 1px solid #003399;
+        }
+
+        .btn-submit:hover {
+            background: #00246e;
+            color: #fff;
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: #fff;
+        }
+
+        .btn-reset:hover {
+            background: #565e64;
+            color: #fff;
+        }
+
+        #message {
+            display: none;
+            font-size: 13px;
+        }
+
+        .rotate-message { display: none; }
+
+        @media (max-width: 767.98px) and (orientation: portrait) {
+            body > *:not(.rotate-message) {
+                display: none !important;
+            }
+
+            .rotate-message {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                background: #000;
+                color: #fff;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                z-index: 9999;
+                padding: 25px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 767.98px) and (orientation: landscape) {
+            .page-container { width: 94%; }
+            .form-container { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rotate-message">
+        <div>
+            <div style="font-size:45px;">📱</div>
+            Please Rotate Your Phone
+        </div>
+    </div>
+
+    <header class="admin-header">
+        <img src="title_1.gif" width="557" height="62"
+            alt="Ananda Shankar Administration Module">
+    </header>
+
+    <div class="top-links">
+        <a href="dashboard.html">Home</a> |
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </div>
+
+    <main class="page-container">
+
+        <div class="section-heading">Add ePress Details</div>
+
+        <section class="form-container">
+
+            <div id="message" class="alert" role="alert"></div>
+
+            <form id="pressForm" enctype="multipart/form-data">
+
+                <div class="row mb-3 align-items-center">
+                    <label for="programme" class="col-md-2 form-label">
+                        Programme
+                    </label>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control"
+                            id="programme" name="programme"
+                            maxlength="100" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <label for="venue" class="col-md-2 form-label">
+                        Venue
+                    </label>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control"
+                            id="venue" name="venue"
+                            maxlength="100" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <label for="pressDate" class="col-md-2 form-label">
+                        Select Date
+                    </label>
+                    <div class="col-md-10">
+                        <input type="date" class="form-control"
+                            id="pressDate">
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <label for="pressTime" class="col-md-2 form-label">
+                        Date/Time
+                    </label>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control"
+                            id="pressTime"
+                            placeholder="Example: 6:30 PM">
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <label for="organiser" class="col-md-2 form-label">
+                        Organiser
+                    </label>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control"
+                            id="organiser" name="organiser"
+                            maxlength="100">
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <label for="photos" class="col-md-2 form-label">
+                        Photographs
+                        <small class="d-block text-muted">(*.zip only)</small>
+                    </label>
+                    <div class="col-md-10">
+                        <input type="file" class="form-control"
+                            id="photos" name="photos"
+                            accept=".zip,application/zip">
+                        <small class="text-muted">
+                            Select a ZIP file containing the photographs.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-start">
+                    <label for="synopsis" class="col-md-2 form-label">
+                        Synopsis
+                    </label>
+                    <div class="col-md-10">
+                        <textarea class="form-control"
+                            id="synopsis" name="synopsis"
+                            rows="15"></textarea>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-submit px-4"
+                        id="submitBtn">
+                        Submit
+                    </button>
+
+                    <button type="reset" class="btn btn-reset px-4 ms-2">
+                        Reset
+                    </button>
+
+                    <a href="viewpress.html"
+                        class="btn btn-secondary px-4 ms-2">
+                        View ePress
+                    </a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE_URL = "http://192.168.1.106:8000";
+
+        function getToken() {
+            return sessionStorage.getItem("access_token");
+        }
+
+        function logout() {
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("admin_username");
+            window.location.href = "/admin/enter.html";
+        }
+
+        function showMessage(message, type) {
+            const box = document.getElementById("message");
+            box.textContent = message;
+            box.className = "alert alert-" + type;
+            box.style.display = "block";
+        }
+
+        if (!getToken()) {
+            window.location.href = "/admin/enter.html";
+        }
+
+        document.getElementById("pressForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const programme = document.getElementById("programme").value.trim();
+            const venue = document.getElementById("venue").value.trim();
+            const selectedDate = document.getElementById("pressDate").value;
+            const selectedTime = document.getElementById("pressTime").value.trim();
+            const organiser = document.getElementById("organiser").value.trim();
+            const synopsis = document.getElementById("synopsis").value.trim();
+            const photoFile = document.getElementById("photos").files[0];
+            const submitBtn = document.getElementById("submitBtn");
+
+            if (!programme || !venue) {
+                showMessage("Please enter Programme and Venue.", "warning");
+                return;
+            }
+
+            if (photoFile && !photoFile.name.toLowerCase().endsWith(".zip")) {
+                showMessage("Please select a ZIP file for Photographs.", "warning");
+                return;
+            }
+
+            // The API has one dattim field. Combine the selected date and time.
+            const dattim = [selectedDate, selectedTime].filter(Boolean).join(" ");
+
+            const formData = new FormData();
+            formData.append("programme", programme);
+            formData.append("venue", venue);
+            formData.append("dattim", dattim);
+            formData.append("organiser", organiser);
+            formData.append("synopsis", synopsis);
+
+            if (photoFile) {
+                formData.append("photos", photoFile);
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/epress/`, {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${getToken()}`
+                    },
+                    body: formData
+                });
+
+                if (response.status === 401 || response.status === 403) {
+                    logout();
+                    return;
+                }
+
+                const result = await response.json().catch(() => null);
+
+                if (!response.ok) {
+                    const detail = result?.detail;
+                    const errorMessage = Array.isArray(detail)
+                        ? detail.map(item => item.msg).join(", ")
+                        : detail || "Unable to add ePress details.";
+
+                    throw new Error(errorMessage);
+                }
+
+                showMessage("ePress details added successfully.", "success");
+                document.getElementById("pressForm").reset();
+
+                setTimeout(() => {
+                    window.location.href = "viewpress.html";
+                }, 1000);
+
+            } catch (error) {
+                showMessage(error.message || "Something went wrong.", "danger");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit";
+            }
+        });
+    </script>
+
+    <script src="lib/bootstrap.min.js"></script>
+
+</body>
+</html>
