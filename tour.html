@@ -363,13 +363,7 @@
 
                 <aside class="year-navigation">
 
-                    <h4>Previous Programmes</h4>
-
                     <ul id="yearList">
-
-                        <li class="programme-message">
-                            Loading years...
-                        </li>
 
                     </ul>
 
@@ -389,15 +383,12 @@
 
     <script>
 
-        // API configuration
-        // Replace with your actual HTTPS API URL.
-
         const API_BASE_URL = "http://192.168.1.106:8000";
 
         const PROGRAMME_API = "/programmes/";
 
-        const POSTER_BASE_URL = "/admin/images/";
-
+        const POSTER_BASE_URL = "http://192.168.1.106:8000/admin/images/";
+        
         const programmeList =
             document.getElementById("programmeList");
 
