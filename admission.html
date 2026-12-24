@@ -120,7 +120,7 @@
                 <a href="aboutus.html">About Us</a>
                 <span class="nav-separator">.</span>
 
-                <a href="choreography.html" >Productions</a>
+                <a href="choreography.html">Productions</a>
                 <span class="nav-separator">.</span>
 
                 <a href="training.html" class="active">Training</a>
@@ -165,8 +165,7 @@
                         completed form. We will then be in touch with you in a few days.
                     </p>
 
-                    <form method="post" action="" class="admission-form">
-
+                    <form id="admissionForm" class="admission-form">
                         <h3>Student Details</h3>
 
                         <div class="row mb-3">
@@ -285,9 +284,11 @@
                                 </div>
                             </div>
                         </div>
+                        <div id="admissionMessage" class="alert d-none" role="status" aria-live="polite">
+                        </div>
 
                         <div class="text-center mt-4">
-                            <button type="submit" name="Submit" class="btn admission-submit">
+                            <button type="submit" id="admissionSubmit" class="btn admission-submit">
                                 Submit Application
                             </button>
                         </div>
@@ -324,7 +325,132 @@
     <!-- Footer -->
     <footer class="bottom2"></footer>
 
-    
+
+    <script>
+        const API_BASE_URL = "http://192.168.1.106:8000";
+
+        document.getElementById("admissionForm").addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const form = this;
+            const submitBtn = document.getElementById("admissionSubmit");
+            const messageBox = document.getElementById("admissionMessage");
+
+            // Collect form data
+            const applicationData = {
+
+                student_name: document.getElementById("stname").value.trim(),
+
+                date_of_birth: document.getElementById("dob").value.trim(),
+
+                previous_experience: document.getElementById("pre-exp").value.trim() || "None",
+
+                previous_training_details: document.getElementById("pre-training").value.trim(),
+
+                previous_gurus_schools: document.getElementById("pre-gurus").value.trim(),
+
+                parent1_name: document.getElementById("parentname1").value.trim(),
+
+                parent1_numbers: document.getElementById("parentnumbers1").value.trim(),
+
+                parent1_email: document.getElementById("parentemail1").value.trim(),
+
+                parent2_name: document.getElementById("parentname2").value.trim(),
+
+                parent2_numbers: document.getElementById("parentnumbers2").value.trim(),
+
+                parent2_email: document.getElementById("parentemail2").value.trim(),
+
+                postal_address: document.getElementById("address").value.trim(),
+
+                class_location: document.querySelector(
+                    'input[name="location"]:checked'
+                )?.value || "Film Nagar"
+
+            };
+
+            // Basic validation
+            if (!applicationData.student_name) {
+                messageBox.className = "alert alert-danger";
+                messageBox.textContent = "Please enter the student name.";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            messageBox.className = "alert d-none";
+            messageBox.textContent = "";
+
+            try {
+
+                const response = await fetch(`${API_BASE_URL}/students/apply`, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify(applicationData)
+
+                });
+
+                const responseText = await response.text();
+
+                let result;
+
+                try {
+                    result = responseText ? JSON.parse(responseText) : null;
+                } catch {
+                    result = responseText;
+                }
+
+                if (!response.ok) {
+
+                    let errorMessage = "Unable to submit admission application.";
+
+                    if (typeof result === "string" && result) {
+                        errorMessage = result;
+                    } else if (result?.detail) {
+                        errorMessage = Array.isArray(result.detail)
+                            ? result.detail.map(error => error.msg).join(", ")
+                            : result.detail;
+                    } else if (result?.message) {
+                        errorMessage = result.message;
+                    }
+
+                    throw new Error(errorMessage);
+                }
+
+                messageBox.className = "alert alert-success";
+                messageBox.textContent =
+                    typeof result === "string" && result
+                        ? result
+                        : "Your admission application has been submitted successfully!";
+
+                form.reset();
+
+            } catch (error) {
+
+                console.error("Admission API Error:", error);
+
+                messageBox.className = "alert alert-danger";
+                messageBox.textContent =
+                    error.message || "Something went wrong. Please try again.";
+
+            } finally {
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Application";
+
+            }
+
+        });
+    </script>
+
 
 </body>
 

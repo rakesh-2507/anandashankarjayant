@@ -90,7 +90,7 @@
                 <a href="ibelieve.html">I Believe</a>
                 <span class="nav-separator">.</span>
 
-                <a href="aboutus.html" >About Us</a>
+                <a href="aboutus.html">About Us</a>
                 <span class="nav-separator">.</span>
 
                 <a href="choreography.html">Productions</a>
@@ -127,17 +127,23 @@
             <div class="row contact-row align-items-center">
 
                 <div class="col-12 col-md-3">
-                    <form action="mail.asp" method="post" class="d-flex flex-column">
+                    <form id="contactForm" class="d-flex flex-column">
+
                         <label for="nam">Name</label>
-                        <input type="text" id="nam" name="nam">
+                        <input type="text" id="nam" name="name" required>
 
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email">
+                        <input type="email" id="email" name="email" required>
 
                         <label for="msg">Message</label>
-                        <textarea id="msg" name="msg"></textarea> <br>
+                        <textarea id="msg" name="message" rows="5" required></textarea>
 
-                        <button type="submit">Submit</button>
+                        <br>
+
+                        <button type="submit" id="submitBtn">Submit</button>
+
+                        <p id="formMessage" role="status" aria-live="polite"></p>
+
                     </form>
                 </div>
 
@@ -169,6 +175,79 @@
     </footer>
 
     <script src="lib/bootstrap.min.js"></script>
+    <script>
+        const API_BASE_URL = "http://192.168.1.106:8000";
+
+        document.getElementById("contactForm").addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const submitBtn = document.getElementById("submitBtn");
+            const formMessage = document.getElementById("formMessage");
+
+            const contactData = {
+                name: document.getElementById("nam").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                message: document.getElementById("msg").value.trim()
+            };
+
+            if (!contactData.name || !contactData.email || !contactData.message) {
+                formMessage.style.color = "#ff6b6b";
+                formMessage.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            formMessage.textContent = "";
+
+            try {
+
+                const response = await fetch(`${API_BASE_URL}/contact/`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(contactData)
+                });
+
+                const result = await response.json().catch(() => null);
+
+                if (!response.ok) {
+                    throw new Error(
+                        result?.detail ||
+                        result?.message ||
+                        "Unable to submit your message. Please try again."
+                    );
+                }
+
+                formMessage.style.color = "#07b346";
+                formMessage.textContent =
+                    typeof result === "string"
+                        ? result
+                        : "Thank you! Your message has been submitted successfully.";
+
+                document.getElementById("contactForm").reset();
+
+            } catch (error) {
+
+                console.error("Contact API Error:", error);
+
+                formMessage.style.color = "#ff6b6b";
+                formMessage.textContent =
+                    error.message || "Something went wrong. Please try again.";
+
+            } finally {
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit";
+
+            }
+
+        });
+    </script>
 
 </body>
 
