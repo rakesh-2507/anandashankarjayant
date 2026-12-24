@@ -697,21 +697,11 @@
                     }
                 );
 
-                showMessage(
-                    "Programme deleted successfully.",
-                    "success"
-                );
-
                 // Refresh list after deletion.
                 await loadProgrammes();
 
             } catch (error) {
                 console.error("Delete Programme Error:", error);
-
-                showMessage(
-                    error.message || "Unable to delete programme.",
-                    "danger"
-                );
 
                 if (button) {
                     button.disabled = false;
